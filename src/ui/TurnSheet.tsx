@@ -4,7 +4,7 @@ import { POKEMON } from '../data/pokemon';
 import {
   countEnergies, MAX_ENUMERATED_DICE, meetsCost, mostFrequentCount, rollDice, rollKoro, successProbability,
 } from '../domain/dice';
-import { BASE_DICE, currentDiceCount, opponentLastMoveDamage, type GameState, type TurnAction } from '../domain/game';
+import { BASE_DICE, canEvolveFurther, currentDiceCount, opponentLastMoveDamage, type GameState, type TurnAction } from '../domain/game';
 import { ENERGY_ZH, FACE_ZH, FACES } from '../domain/labels';
 import { applyOverrides, type FaceOverrides } from '../domain/overrides';
 import { koroRollCount, resolveMove, type ParamNeed, type ResolveParams, type Resolution } from '../domain/resolve';
@@ -44,7 +44,8 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
   const rollCount = koroRollCount(move);
   const noCost = move.cost.length === 0;
   const evolvesTo = POKEMON[attacker.pokemonId]?.evolvesTo ?? null;
-  const canEvolve = isEvolveMove(move) && evolvesTo !== null;
+  const canEvolve = isEvolveMove(move) && canEvolveFurther(attacker);
+  const evolveBlocked = isEvolveMove(move) && !canEvolve;
   const isSim = state.mode === 'sim';
 
   const [success, setSuccess] = useState<boolean | null>(noCost && !isSim ? true : null);
@@ -129,6 +130,8 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
         </div>
 
         <MoveCard move={move} triggered={resolution?.triggered ?? []} activeFace={faces.length === 1 ? faces[0] : null} />
+
+        {evolveBlocked && <p className="evo-hint">這場設定不再進化，只會套用角色骰的效果。</p>}
 
         {isSim ? (
           <SimStep

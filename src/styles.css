@@ -418,6 +418,6 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 .manual-notes .stepper small { min-width: 4.5em; font-weight: 700; }
 .evolve-note { margin: .4rem 0 0; font-weight: 800; }
 .evolve-choice { margin-top: .5rem; }
-.evo-hint { margin: 1rem 0 0; padding: .5rem .7rem; border-radius: 10px; background: #eef6e8; border: 2px dashed var(--ink); font-size: .85rem; }
-.muted-picker { opacity: .55; }
-.muted-picker:hover, .muted-picker:focus-within { opacity: .85; }
+.evo-hint { margin: 0; padding: .5rem .7rem; border-radius: 10px; background: #eef6e8; border: 2px dashed var(--ink); font-size: .85rem; }
+.evo-plan { margin-top: 1rem; }
+.evo-plan .evo-hint { margin-top: .5rem; }

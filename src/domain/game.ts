@@ -154,11 +154,16 @@ export function opponentLastMoveDamage(state: GameState): number {
   return last ? MOVES[last]?.damage ?? 0 : 0;
 }
 
+/** 下一階有準備招式卡才能進化（設定時選了「最多進化到」哪一階） */
+export function canEvolveFurther(p: PlayerSetup): boolean {
+  const nextId = POKEMON[p.pokemonId]?.evolvesTo;
+  return Boolean(nextId && POKEMON[nextId] && p.evoMoveIds?.[nextId] !== undefined);
+}
+
 /** 進化成下一個型態：HP 上限換成新型態、HP +30、換成該型態的招式卡 */
 export function evolvePlayer(p: PlayerState): PlayerState {
-  const nextId = POKEMON[p.pokemonId]?.evolvesTo;
-  const next = nextId ? POKEMON[nextId] : undefined;
-  if (!next) return p;
+  if (!canEvolveFurther(p)) return p;
+  const next = POKEMON[POKEMON[p.pokemonId].evolvesTo as string];
   const picked = p.evoMoveIds?.[next.id];
   const moveIds = picked && picked.length === MOVES_PER_STAGE ? picked : next.moveIds.slice(0, MOVES_PER_STAGE);
   return {

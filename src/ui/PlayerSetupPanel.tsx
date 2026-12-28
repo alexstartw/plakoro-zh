@@ -14,37 +14,34 @@ import { CostRow } from './Pips';
 const hasEvolveMove = (ids: readonly string[]) =>
   ids.some((id) => MOVES[id]?.effects.some((e) => e.kind === 'evolve'));
 
-/**
- * 對戰中會用到的進化型態：前一階的招式卡有「進化機會！」，下一階才會用到。
- * 例：妙蛙種子選了進化機會 → 需要妙蛙草；妙蛙草也選了 → 需要妙蛙花。
- */
-export function requiredStages(p: PlayerSetup): string[] {
-  const needed: string[] = [];
-  let picks = p.moveIds;
-  for (const stage of evolutionLine(p.pokemonId)) {
-    if (!hasEvolveMove(picks)) break;
-    needed.push(stage.id);
-    picks = p.evoMoveIds?.[stage.id] ?? [];
-  }
-  return needed;
+/** 最多進化到第幾階：evoMoveIds 有幾個型態就是幾階（0 = 不進化） */
+export function evolveStageCount(p: PlayerSetup): number {
+  const line = evolutionLine(p.pokemonId);
+  const n = line.findIndex((s) => p.evoMoveIds?.[s.id] === undefined);
+  return n === -1 ? line.length : n;
+}
+
+/** 設定最多進化到第 n 階：保留已選的卡，新的階段用預設（剛好 4 張就全選） */
+export function withEvolveStages(p: PlayerSetup, n: number): PlayerSetup {
+  const stages = evolutionLine(p.pokemonId).slice(0, n);
+  const evoMoveIds = Object.fromEntries(stages.map((s) => [
+    s.id,
+    p.evoMoveIds?.[s.id] ?? (s.moveIds.length <= MOVES_PER_BATTLE ? [...s.moveIds] : []),
+  ]));
+  return { ...p, evoMoveIds };
 }
 
 export function isPlayerReady(p: PlayerSetup): boolean {
   if (p.moveIds.length !== MOVES_PER_BATTLE) return false;
-  return requiredStages(p).every((id) => (p.evoMoveIds?.[id]?.length ?? 0) === MOVES_PER_BATTLE);
+  return evolutionLine(p.pokemonId)
+    .slice(0, evolveStageCount(p))
+    .every((s) => (p.evoMoveIds?.[s.id]?.length ?? 0) === MOVES_PER_BATTLE);
 }
 
-/** 招式卡剛好 4 張的進化型態自動全選 */
-export function evolutionDefaults(pokemonId: string): Record<string, string[]> {
-  return Object.fromEntries(
-    evolutionLine(pokemonId)
-      .filter((s) => s.moveIds.length <= MOVES_PER_BATTLE)
-      .map((s) => [s.id, [...s.moveIds]]),
-  );
-}
-
+/** 新選的寶可夢預設只準備到 1 階進化 */
 export function newPlayerSetup(pokemonId: string): PlayerSetup {
-  return { pokemonId, moveIds: [], dice: defaultDiceFor(pokemonId), evoMoveIds: evolutionDefaults(pokemonId) };
+  const base: PlayerSetup = { pokemonId, moveIds: [], dice: defaultDiceFor(pokemonId), evoMoveIds: {} };
+  return withEvolveStages(base, Math.min(1, evolutionLine(pokemonId).length));
 }
 
 interface PanelProps {
@@ -61,7 +58,8 @@ interface PanelProps {
 export function PlayerSetupPanel({ index, player, mode, overrides, onChange, onOverrides, photos, onPhoto }: PanelProps) {
   const pokemon = POKEMON[player.pokemonId];
   const line = evolutionLine(player.pokemonId);
-  const required = requiredStages(player);
+  const stageCount = evolveStageCount(player);
+  const stages = line.slice(0, stageCount);
 
   const setEvoMoves = (stageId: string, ids: string[]) =>
     onChange({ ...player, evoMoveIds: { ...player.evoMoveIds, [stageId]: ids } });
@@ -117,17 +115,29 @@ export function PlayerSetupPanel({ index, player, mode, overrides, onChange, onO
       />
 
       {line.length > 0 && (
-        <p className="evo-hint">
-          {required.length > 0
-            ? '進化後會換成下面選的招式卡。'
-            : '這隻可以進化：在上面選「進化機會！」，進化後就會換成下面選的招式卡。'}
-        </p>
+        <div className="evo-plan">
+          <p className="step-title">這場最多進化到</p>
+          <div className="chip-row">
+            {[0, ...line.map((_, i) => i + 1)].map((n) => (
+              <button key={n} className={`chip ${stageCount === n ? 'on' : ''}`} onClick={() => onChange(withEvolveStages(player, n))}>
+                {n === 0 ? '不進化' : `${n} 階・${line[n - 1].nameZh}`}
+              </button>
+            ))}
+          </div>
+          {stageCount > 0 && (
+            <p className="evo-hint">
+              {hasEvolveMove(player.moveIds)
+                ? '進化後會換成下面選的招式卡。'
+                : '要進化的話，記得在上面選「進化機會！」。'}
+              {stageCount < line.length && `進化到${stages[stageCount - 1].nameZh}後就不會再進化。`}
+            </p>
+          )}
+        </div>
       )}
-      {line.map((stage, i) => (
+      {stages.map((stage, i) => (
         <MovePicker
           key={stage.id}
-          muted={!required.includes(stage.id)}
-          title={`${i === 0 ? '1 階' : '2 階'}進化：${stage.nameZh}（HP ${stage.hp}・能量骰 ${stage.dice} 顆）`}
+          title={`${i + 1} 階進化：${stage.nameZh}（HP ${stage.hp}・能量骰 ${stage.dice} 顆）`}
           candidates={stage.moveIds}
           selected={player.evoMoveIds?.[stage.id] ?? []}
           overrides={overrides}
@@ -148,8 +158,6 @@ export function PlayerSetupPanel({ index, player, mode, overrides, onChange, onO
 
 interface PickerProps {
   title: string;
-  /** 目前不會用到（前一階沒選進化機會） */
-  muted?: boolean;
   candidates: readonly string[];
   selected: readonly string[];
   overrides: FaceOverrides;
@@ -158,7 +166,7 @@ interface PickerProps {
 }
 
 /** 依取得途徑分組的招式卡清單，最多選 4 張 */
-function MovePicker({ title, muted = false, candidates, selected, overrides, onOverrides, onChange }: PickerProps) {
+function MovePicker({ title, candidates, selected, overrides, onOverrides, onChange }: PickerProps) {
   const [preview, setPreview] = useState<string | null>(null);
   const groups = new Map<string, string[]>();
   for (const id of candidates) {
@@ -173,9 +181,9 @@ function MovePicker({ title, muted = false, candidates, selected, overrides, onO
   };
 
   return (
-    <div className={`move-picker ${muted ? 'muted-picker' : ''}`}>
+    <div className="move-picker">
       <h3 className="pick-title">
-        {title} <span className="count">{muted ? '用不到' : `${selected.length} / ${MOVES_PER_BATTLE}`}</span>
+        {title} <span className="count">{selected.length} / {MOVES_PER_BATTLE}</span>
       </h3>
       {[...groups.entries()].map(([group, ids]) => (
         <div key={group} className="move-group">

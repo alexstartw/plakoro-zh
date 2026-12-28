@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { defaultDiceFor } from '../data/pokemon';
 import {
-  applyTurn, availableMoves, createGame, currentDiceCount, endTurn, evolvePlayer, opponentLastMoveDamage,
+  applyTurn, availableMoves, createGame, currentDiceCount, endTurn, canEvolveFurther, evolvePlayer, opponentLastMoveDamage,
   type GameState, type PlayerSetup, type TurnAction,
 } from './game';
 import { resolveMove } from './resolve';
@@ -201,5 +201,11 @@ describe('applyTurn', () => {
   it('falls back to default stage moves when stored picks are incomplete', () => {
     const p = evolvePlayer({ ...createGame('simple', [{ pokemonId: 'bulbasaur', moveIds: ['es01-01-04', 'st01-01-01', 'st01-01-02', 'st01-01-03'], dice: defaultDiceFor('bulbasaur'), evoMoveIds: { ivysaur: [] } }, pika], 0).players[0] });
     expect(p.moveIds).toHaveLength(4);
+  });
+
+  it('does not evolve past the planned stage', () => {
+    const p = createGame('simple', [{ pokemonId: 'bulbasaur', moveIds: ['es01-01-04', 'st01-01-01', 'st01-01-02', 'st01-01-03'], dice: defaultDiceFor('bulbasaur'), evoMoveIds: {} }, pika], 0).players[0];
+    expect(canEvolveFurther(p)).toBe(false);
+    expect(evolvePlayer(p).pokemonId).toBe('bulbasaur');
   });
 });

@@ -1,11 +1,11 @@
-import { FACE1_ENERGIES, FACE2_ENERGIES, FACES } from './labels';
+import { CHIP_ENERGIES, FACE1_ENERGIES, FACE2_ENERGIES, FACES } from './labels';
 import type { CostSymbol, Die, DieFace, Energy, Face } from './types';
 
 export type Rng = () => number;
 export type EnergyCount = Partial<Record<Energy, number>>;
 
 const FACES_PER_DIE = 6;
-const MAX_ENUMERATED_DICE = 7;
+export const MAX_ENUMERATED_DICE = 7;
 
 export function countEnergies(rolled: readonly DieFace[]): EnergyCount {
   return rolled.flat().reduce<EnergyCount>(
@@ -93,5 +93,6 @@ export function validateDie(die: Die): string[] {
   if (die[1].length !== 1 || !FACE2_ENERGIES.includes(die[1][0])) errors.push('第 2 面必須是超、鬥、惡、空其中之一');
   if (die[2].length !== 1 || die[3].length !== 1) errors.push('第 3、4 面必須是單能量晶片');
   if (die[4].length !== 2 || die[5].length !== 2) errors.push('第 5、6 面必須是雙能量晶片');
+  if (!die.slice(2).every((f) => f.every((e) => CHIP_ENERGIES.includes(e)))) errors.push('晶片能量不正確');
   return errors;
 }

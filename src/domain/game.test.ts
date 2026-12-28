@@ -118,6 +118,14 @@ describe('applyTurn', () => {
     expect(g.repeatMoveId).toBeNull();
   });
 
+  it('gives the attacker the win when both reach 0 (recoil KO)', () => {
+    let g = createGame('simple', [pika, bulba], 0);
+    g = { ...g, players: [{ ...g.players[0], hp: 20 }, { ...g.players[1], hp: 40 }] };
+    g = play(g, 'STW04-006', 'down');
+    expect(g.players.map((p) => p.hp)).toEqual([0, 0]);
+    expect(g.winner).toBe(0);
+  });
+
   it('heals without exceeding max HP', () => {
     const giga: PlayerSetup = { ...bulba, moveIds: ['STW01-006', 'STW01-001', 'STW01-002', 'STW01-003'] };
     let g = createGame('simple', [giga, pika], 0);

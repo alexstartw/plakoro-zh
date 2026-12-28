@@ -9,7 +9,9 @@ import { DiceEditor } from './DiceEditor';
 import { MoveCard, TypeBadge } from './MoveCard';
 import { CostRow } from './Pips';
 
-export const MOVES_PER_BATTLE = 4;
+import { MOVES_PER_BATTLE } from '../domain/persist';
+
+export { MOVES_PER_BATTLE };
 
 export interface SetupState {
   readonly mode: Mode;

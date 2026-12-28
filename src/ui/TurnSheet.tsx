@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { MOVES } from '../data/moves';
 import { POKEMON } from '../data/pokemon';
 import {
-  countEnergies, meetsCost, mostFrequentCount, rollDice, rollKoro, successProbability,
+  countEnergies, MAX_ENUMERATED_DICE, meetsCost, mostFrequentCount, rollDice, rollKoro, successProbability,
 } from '../domain/dice';
 import { currentDiceCount, opponentLastMoveDamage, type GameState, type TurnAction } from '../domain/game';
 import { ENERGY_ZH, FACE_ZH, FACES } from '../domain/labels';
@@ -91,7 +91,7 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
       <div className="sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`使用 ${move.nameZh}`}>
         <div className="sheet-top">
           <span className="dice-count">本回合擲 <b>{diceCount}</b> 顆能量骰</span>
-          {isSim && <span className="prob">成功率 {(probability * 100).toFixed(1)}%</span>}
+          {isSim && diceCount <= MAX_ENUMERATED_DICE && <span className="prob">成功率 {(probability * 100).toFixed(1)}%</span>}
           <button className="btn ghost small" onClick={onClose}>取消</button>
         </div>
 

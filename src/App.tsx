@@ -1,48 +1,20 @@
-import { useEffect, useState } from 'react';
-import { MOVES } from './data/moves';
-import { POKEMON } from './data/pokemon';
-import { validateDie } from './domain/dice';
+import { Component, useEffect, useState, type ReactNode } from 'react';
 import { applyTurn, createGame, endTurn, type GameState, type PlayerIndex, type TurnAction } from './domain/game';
 import type { FaceOverrides } from './domain/overrides';
+import { isValidHistory, isValidOverrides, isValidPrefs, isValidSetup, MOVES_PER_BATTLE } from './domain/persist';
 import { BattleScreen } from './ui/BattleScreen';
-import { initialSetup, MOVES_PER_BATTLE, SetupScreen, type SetupState } from './ui/SetupScreen';
+import { initialSetup, SetupScreen, type SetupState } from './ui/SetupScreen';
 import { KEYS, load, save } from './ui/storage';
 
 const HISTORY_LIMIT = 60;
 
 interface Prefs { readonly facing: boolean }
 
-function isValidPlayer(p: unknown): boolean {
-  if (typeof p !== 'object' || p === null) return false;
-  const { pokemonId, moveIds, dice } = p as Record<string, unknown>;
-  return typeof pokemonId === 'string' && pokemonId in POKEMON
-    && Array.isArray(moveIds) && moveIds.every((id) => typeof id === 'string' && MOVES[id]?.pokemonId === pokemonId)
-    && Array.isArray(dice) && dice.length > 0 && dice.every((d) => Array.isArray(d) && validateDie(d).length === 0);
-}
-
-function isValidSetup(v: unknown): boolean {
-  if (typeof v !== 'object' || v === null) return false;
-  const s = v as Record<string, unknown>;
-  return (s.mode === 'simple' || s.mode === 'sim') && Array.isArray(s.players)
-    && s.players.length === 2 && s.players.every(isValidPlayer);
-}
-
-function isValidHistory(v: unknown): boolean {
-  return Array.isArray(v) && v.every((g) => {
-    if (typeof g !== 'object' || g === null) return false;
-    const s = g as Record<string, unknown>;
-    return Array.isArray(s.players) && s.players.length === 2 && s.players.every(isValidPlayer)
-      && typeof s.turn === 'number' && Array.isArray(s.log);
-  });
-}
-
-const isObject = (v: unknown) => typeof v === 'object' && v !== null && !Array.isArray(v);
-
 export function App() {
   const [setup, setSetup] = useState<SetupState>(() => load(KEYS.setup, initialSetup(), isValidSetup));
   const [history, setHistory] = useState<GameState[]>(() => load(KEYS.game, [], isValidHistory));
-  const [overrides, setOverrides] = useState<FaceOverrides>(() => load(KEYS.overrides, {}, isObject));
-  const [prefs, setPrefs] = useState<Prefs>(() => load(KEYS.prefs, { facing: true }, isObject));
+  const [overrides, setOverrides] = useState<FaceOverrides>(() => load(KEYS.overrides, {}, isValidOverrides));
+  const [prefs, setPrefs] = useState<Prefs>(() => load(KEYS.prefs, { facing: true }, isValidPrefs));
   const [screen, setScreen] = useState<'setup' | 'battle'>(() => (history.length > 0 ? 'battle' : 'setup'));
 
   useEffect(() => save(KEYS.setup, setup), [setup]);
@@ -51,7 +23,13 @@ export function App() {
   useEffect(() => save(KEYS.prefs, prefs), [prefs]);
 
   const game = history.at(-1);
-  const push = (next: GameState) => setHistory((h) => [...h, next].slice(-HISTORY_LIMIT));
+
+  /** 永遠以最新一筆狀態計算，避免連點時套用到舊狀態 */
+  const advance = (step: (g: GameState) => GameState) =>
+    setHistory((h) => {
+      const latest = h.at(-1);
+      return latest ? [...h, step(latest)].slice(-HISTORY_LIMIT) : h;
+    });
 
   const start = () => {
     if (!setup.players.every((p) => p.moveIds.length === MOVES_PER_BATTLE)) return;
@@ -67,8 +45,8 @@ export function App() {
         overrides={overrides}
         facing={prefs.facing}
         canUndo={history.length > 1}
-        onAction={(a: TurnAction) => push(applyTurn(game, a))}
-        onEndTurn={() => push(endTurn(game))}
+        onAction={(a: TurnAction) => advance((g) => applyTurn(g, a))}
+        onEndTurn={() => advance(endTurn)}
         onUndo={() => setHistory((h) => (h.length > 1 ? h.slice(0, -1) : h))}
         onRestart={start}
         onSetup={() => setScreen('setup')}
@@ -87,4 +65,35 @@ export function App() {
       onResume={game && game.winner === null ? () => setScreen('battle') : undefined}
     />
   );
+}
+
+/** 發生未預期錯誤時，提供清除本機資料的出口 */
+export class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  componentDidCatch(error: Error) {
+    console.error('[App] 未預期的錯誤', error);
+  }
+
+  reset = () => {
+    Object.values(KEYS).forEach((k) => save(k, null));
+    window.location.reload();
+  };
+
+  render() {
+    if (!this.state.error) return this.props.children;
+    return (
+      <div className="winner">
+        <div className="winner-card">
+          <p className="winner-title">糟糕！</p>
+          <p>畫面發生錯誤，可能是儲存的資料損毀了。</p>
+          <button className="btn primary big" onClick={this.reset}>清除本機資料並重新開始</button>
+        </div>
+      </div>
+    );
+  }
 }

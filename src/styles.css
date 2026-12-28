@@ -264,9 +264,11 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 .tile-name { font-weight: 800; font-size: 1.02rem; }
 .tile-dmg { font-size: 1.2rem; grid-row: 1 / 3; grid-column: 2; align-self: start; }
 .tile-hint {
-  grid-column: 1 / -1; font-size: .72rem; color: var(--ink-soft); line-height: 1.35;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  grid-column: 1 / -1; font-size: .74rem; line-height: 1.35; display: grid; gap: .2rem;
+  overflow: hidden; min-height: 0;
 }
+.hint-row { display: block; padding-top: .2rem; border-top: 1px dashed #e0d6bf; }
+.hint-row b { color: var(--red-deep); font-weight: 800; }
 .tile.disabled { background: repeating-linear-gradient(-45deg, #eee6d3 0 8px, #e4dac4 8px 16px); }
 .tile.disabled > :not(.tile-lock) { opacity: .45; }
 .tile-lock {
@@ -358,7 +360,7 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 
 /* ── small screens ── */
 @media (max-width: 420px) {
-  .tile-hint { display: none; }
+  .tile-hint { font-size: .68rem; }
   .hp-num { font-size: 1.8rem; }
   .who strong { font-size: 1.1rem; }
   .mode-switch { grid-template-columns: 1fr; }

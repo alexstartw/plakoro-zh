@@ -4,7 +4,7 @@ import { POKEMON } from '../data/pokemon';
 import {
   availableMoves, currentDiceCount, type GameState, type PlayerIndex, type TurnAction,
 } from '../domain/game';
-import { ENERGY_COLOR } from '../domain/labels';
+import { ENERGY_COLOR, FACE_ZH } from '../domain/labels';
 import { applyOverrides, type FaceOverrides } from '../domain/overrides';
 import { MoveCard, TypeBadge } from './MoveCard';
 import { CostRow } from './Pips';
@@ -176,7 +176,14 @@ function PlayerArea({ index, state, overrides, flipped, onPick, onView, onEndTur
               <span className="tile-name">{move.nameZh}</span>
               <span className="tile-dmg num">{move.damage ?? '—'}</span>
               <CostRow cost={move.cost} size="sm" />
-              <span className="tile-hint">{move.koro.map((k) => k.textZh).join(' / ')}</span>
+              <span className="tile-hint">
+                {move.effectZh && <span className="hint-row">{move.effectZh}</span>}
+                {move.koro.map((k, i) => (
+                  <span key={i} className="hint-row">
+                    <b>{k.faces.map((f) => FACE_ZH[f]).join('・')}</b>　{k.textZh}
+                  </span>
+                ))}
+              </span>
               {disabledReason && <span className="tile-lock">{disabledReason}</span>}
             </button>
           );

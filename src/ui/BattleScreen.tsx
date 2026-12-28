@@ -9,10 +9,13 @@ import { applyOverrides, type FaceOverrides } from '../domain/overrides';
 import { MoveCard, TypeBadge } from './MoveCard';
 import { CostRow } from './Pips';
 import { TurnSheet } from './TurnSheet';
+import type { Photos } from './image';
+import { KoroAvatar } from './Photo';
 
 interface Props {
   state: GameState;
   overrides: FaceOverrides;
+  photos: Photos;
   facing: boolean;
   canUndo: boolean;
   onAction: (a: TurnAction) => void;
@@ -35,6 +38,7 @@ export function BattleScreen(props: Props) {
       index={i}
       state={state}
       overrides={overrides}
+      photo={props.photos[state.players[i].pokemonId]}
       flipped={facing && i === 1}
       onPick={(moveId) => setSheet({ kind: 'turn', moveId })}
       onView={(moveId) => setSheet({ kind: 'view', moveId, owner: i })}
@@ -101,6 +105,9 @@ export function BattleScreen(props: Props) {
       {state.winner !== null && (
         <div className="winner">
           <div className="winner-card">
+            <div className="winner-avatar">
+              <KoroAvatar pokemonId={state.players[state.winner].pokemonId} photo={props.photos[state.players[state.winner].pokemonId]} size={96} />
+            </div>
             <p className="winner-title">玩家 {state.winner + 1} 獲勝！</p>
             <p>{POKEMON[state.players[state.winner].pokemonId].nameZh} 把對手的 HP 打到 0 了</p>
             <div className="btn-row">
@@ -119,13 +126,14 @@ interface AreaProps {
   index: PlayerIndex;
   state: GameState;
   overrides: FaceOverrides;
+  photo?: string;
   flipped: boolean;
   onPick: (moveId: string) => void;
   onView: (moveId: string) => void;
   onEndTurn: () => void;
 }
 
-function PlayerArea({ index, state, overrides, flipped, onPick, onView, onEndTurn }: AreaProps) {
+function PlayerArea({ index, state, overrides, photo, flipped, onPick, onView, onEndTurn }: AreaProps) {
   const player = state.players[index];
   const pokemon = POKEMON[player.pokemonId];
   const active = state.current === index && state.winner === null;
@@ -140,6 +148,7 @@ function PlayerArea({ index, state, overrides, flipped, onPick, onView, onEndTur
     >
       <header className="area-head">
         <div className="who">
+          <KoroAvatar pokemonId={player.pokemonId} photo={photo} size={40} />
           <span className="player-tag">P{index + 1}</span>
           <strong>{pokemon.nameZh}</strong>
           <TypeBadge type={pokemon.type} />

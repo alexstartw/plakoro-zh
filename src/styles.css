@@ -365,3 +365,26 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
   .who strong { font-size: 1.1rem; }
   .mode-switch { grid-template-columns: 1fr; }
 }
+
+/* ── koro photos ── */
+.avatar {
+  flex: none; border-radius: 12px; border: 2.5px solid var(--ink); object-fit: cover;
+  background: var(--paper); box-shadow: var(--shadow-sm);
+}
+.avatar.placeholder {
+  display: inline-grid; place-items: center; background: var(--type); color: #fff;
+  font-family: var(--font-display); font-weight: 700; text-shadow: 0 1px 0 rgba(0,0,0,.35);
+}
+.photo-picker { display: flex; align-items: center; gap: .8rem; margin: 0 0 .6rem; }
+.photo-actions { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; }
+.poke-tile { justify-items: center; }
+.winner-avatar { display: grid; place-items: center; animation: wobble 1.6s ease-in-out infinite; }
+
+/* ── disclaimer ── */
+.disclaimer {
+  margin: 1.6rem 0 0; padding: .9rem 1.1rem; border: 2px dashed var(--ink-soft);
+  border-radius: 14px; color: var(--ink-soft); font-size: .78rem; line-height: 1.6;
+  background: rgba(255, 253, 247, .6);
+}
+.disclaimer h4 { margin: 0 0 .3rem; font-size: .85rem; color: var(--ink); }
+.disclaimer ul { margin: 0; padding-left: 1.1rem; }

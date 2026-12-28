@@ -140,3 +140,10 @@ source        スタートセット ピカチュウ 04
 - [HOBBY Watch 體驗報導](https://hobby.watch.impress.co.jp/docs/news/2090521.html)
 - [inside-games 體驗報導](https://www.inside-games.jp/article/2026/03/07/178281.html)
 - [4Gamers 中文報導](https://www.4gamers.com.tw/news/detail/77420/bandai-pokemon-dice-game-plakoro-relaunch-strategy-mechanics)
+
+## 8. 免責聲明
+
+- 本工具是玩家自製的非官方輔助工具，和株式会社BANDAI SPIRITS、株式会社ポケモン、任天堂、Creatures、GAME FREAK 沒有任何關係，也沒有經過授權或認可。
+- 「ポケモン」「Pokémon」「プラコロ」及相關名稱、角色，商標和著作權屬於各權利人。本工具不使用官方圖片和卡面設計；角色骰照片由使用者自行拍攝上傳，只存在使用者自己的裝置。
+- 招式資料和中文翻譯整理自玩家社群的公開資訊，可能有錯誤或與實體卡不同。正式規則和卡片內容請以商品附的說明書和官方網站為準。
+- 本工具只供個人遊玩參考，不收費、不販售。使用本工具所產生的任何爭議或損失，作者不負任何責任。

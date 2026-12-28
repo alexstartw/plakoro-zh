@@ -11,12 +11,14 @@ export function load<T>(key: string, fallback: T, isValid: (v: unknown) => boole
   }
 }
 
-export function save(key: string, value: unknown): void {
+export function save(key: string, value: unknown): boolean {
   try {
     if (value === null || value === undefined) localStorage.removeItem(key);
     else localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch (err) {
     console.warn(`[storage] 無法儲存 ${key}`, err);
+    return false;
   }
 }
 
@@ -25,4 +27,5 @@ export const KEYS = {
   game: 'plakoro.game.v1',
   overrides: 'plakoro.overrides.v1',
   prefs: 'plakoro.prefs.v1',
+  photos: 'plakoro.photos.v1',
 } as const;

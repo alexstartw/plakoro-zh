@@ -3,6 +3,7 @@ import { applyTurn, createGame, endTurn, type GameState, type PlayerIndex, type 
 import type { FaceOverrides } from './domain/overrides';
 import { isValidHistory, isValidOverrides, isValidPrefs, isValidSetup, MOVES_PER_BATTLE } from './domain/persist';
 import { BattleScreen } from './ui/BattleScreen';
+import { isValidPhotos, type Photos } from './ui/image';
 import { initialSetup, SetupScreen, type SetupState } from './ui/SetupScreen';
 import { KEYS, load, save } from './ui/storage';
 
@@ -15,12 +16,21 @@ export function App() {
   const [history, setHistory] = useState<GameState[]>(() => load(KEYS.game, [], isValidHistory));
   const [overrides, setOverrides] = useState<FaceOverrides>(() => load(KEYS.overrides, {}, isValidOverrides));
   const [prefs, setPrefs] = useState<Prefs>(() => load(KEYS.prefs, { facing: true }, isValidPrefs));
+  const [photos, setPhotos] = useState<Photos>(() => load(KEYS.photos, {}, isValidPhotos));
   const [screen, setScreen] = useState<'setup' | 'battle'>(() => (history.length > 0 ? 'battle' : 'setup'));
 
-  useEffect(() => save(KEYS.setup, setup), [setup]);
-  useEffect(() => save(KEYS.game, history), [history]);
-  useEffect(() => save(KEYS.overrides, overrides), [overrides]);
-  useEffect(() => save(KEYS.prefs, prefs), [prefs]);
+  useEffect(() => { save(KEYS.setup, setup); }, [setup]);
+  useEffect(() => { save(KEYS.game, history); }, [history]);
+  useEffect(() => { save(KEYS.overrides, overrides); }, [overrides]);
+  useEffect(() => { save(KEYS.prefs, prefs); }, [prefs]);
+
+  const updatePhoto = (pokemonId: string, dataUrl: string | null) => {
+    const next = dataUrl
+      ? { ...photos, [pokemonId]: dataUrl }
+      : Object.fromEntries(Object.entries(photos).filter(([id]) => id !== pokemonId));
+    if (save(KEYS.photos, next)) setPhotos(next);
+    else window.alert('裝置儲存空間不足，照片沒有存起來。可以先移除其他寶可夢的照片。');
+  };
 
   const game = history.at(-1);
 
@@ -43,6 +53,7 @@ export function App() {
       <BattleScreen
         state={game}
         overrides={overrides}
+        photos={photos}
         facing={prefs.facing}
         canUndo={history.length > 1}
         onAction={(a: TurnAction) => advance((g) => applyTurn(g, a))}
@@ -63,6 +74,8 @@ export function App() {
       onOverrides={setOverrides}
       onStart={start}
       onResume={game && game.winner === null ? () => setScreen('battle') : undefined}
+      photos={photos}
+      onPhoto={updatePhoto}
     />
   );
 }

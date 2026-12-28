@@ -8,6 +8,9 @@ import { applyOverrides, isOverridden, resetOverride, toggleFace } from '../doma
 import { DiceEditor } from './DiceEditor';
 import { MoveCard, TypeBadge } from './MoveCard';
 import { CostRow } from './Pips';
+import { Disclaimer } from './Disclaimer';
+import type { Photos } from './image';
+import { KoroAvatar, PhotoPicker } from './Photo';
 
 import { MOVES_PER_BATTLE } from '../domain/persist';
 
@@ -31,9 +34,11 @@ interface Props {
   onOverrides: (o: FaceOverrides) => void;
   onStart: () => void;
   onResume?: () => void;
+  photos: Photos;
+  onPhoto: (pokemonId: string, dataUrl: string | null) => void;
 }
 
-export function SetupScreen({ setup, overrides, onChange, onOverrides, onStart, onResume }: Props) {
+export function SetupScreen({ setup, overrides, onChange, onOverrides, onStart, onResume, photos, onPhoto }: Props) {
   const ready = setup.players.every((p) => p.moveIds.length === MOVES_PER_BATTLE);
   const setPlayer = (i: PlayerIndex, p: PlayerSetup) =>
     onChange({ ...setup, players: i === 0 ? [p, setup.players[1]] : [setup.players[0], p] });
@@ -58,11 +63,15 @@ export function SetupScreen({ setup, overrides, onChange, onOverrides, onStart, 
             player={setup.players[i]}
             mode={setup.mode}
             overrides={overrides}
+            photos={photos}
+            onPhoto={onPhoto}
             onChange={(p) => setPlayer(i, p)}
             onOverrides={onOverrides}
           />
         ))}
       </div>
+
+      <Disclaimer />
 
       <section className="start-bar">
         <div className="first-pick">
@@ -98,9 +107,11 @@ interface PanelProps {
   overrides: FaceOverrides;
   onChange: (p: PlayerSetup) => void;
   onOverrides: (o: FaceOverrides) => void;
+  photos: Photos;
+  onPhoto: (pokemonId: string, dataUrl: string | null) => void;
 }
 
-function PlayerSetupPanel({ index, player, mode, overrides, onChange, onOverrides }: PanelProps) {
+function PlayerSetupPanel({ index, player, mode, overrides, onChange, onOverrides, photos, onPhoto }: PanelProps) {
   const [preview, setPreview] = useState<string | null>(null);
   const pokemon = POKEMON[player.pokemonId];
 
@@ -124,6 +135,7 @@ function PlayerSetupPanel({ index, player, mode, overrides, onChange, onOverride
             style={{ '--type': ENERGY_COLOR[p.type] } as CSSProperties}
             onClick={() => pickPokemon(p.id)}
           >
+            {photos[p.id] && <KoroAvatar pokemonId={p.id} photo={photos[p.id]} size={34} />}
             <strong>{p.nameZh}</strong>
             <small>{p.nameJa}</small>
           </button>
@@ -135,6 +147,9 @@ function PlayerSetupPanel({ index, player, mode, overrides, onChange, onOverride
           <TypeBadge type={pokemon.type} /> HP {pokemon.hp}・弱點 <TypeBadge type={pokemon.weakness} />
           <span className="muted">（{pokemon.set}）</span>
         </p>
+      )}
+      {pokemon && (
+        <PhotoPicker pokemonId={pokemon.id} photo={photos[pokemon.id]} onChange={(url) => onPhoto(pokemon.id, url)} />
       )}
 
       <h3 className="pick-title">

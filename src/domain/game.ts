@@ -11,6 +11,7 @@ export type PlayerIndex = 0 | 1;
 export const BASE_DICE = 3;
 /** 進化時 HP 回復量（上限也隨進化型態提高） */
 export const EVOLVE_HEAL = 30;
+const MOVES_PER_STAGE = 4;
 
 export interface PlayerSetup {
   readonly pokemonId: string;
@@ -158,7 +159,8 @@ export function evolvePlayer(p: PlayerState): PlayerState {
   const nextId = POKEMON[p.pokemonId]?.evolvesTo;
   const next = nextId ? POKEMON[nextId] : undefined;
   if (!next) return p;
-  const moveIds = p.evoMoveIds?.[next.id] ?? next.moveIds.slice(0, 4);
+  const picked = p.evoMoveIds?.[next.id];
+  const moveIds = picked && picked.length === MOVES_PER_STAGE ? picked : next.moveIds.slice(0, MOVES_PER_STAGE);
   return {
     ...p,
     pokemonId: next.id,

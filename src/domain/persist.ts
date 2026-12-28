@@ -1,5 +1,5 @@
 import { MOVES } from '../data/moves';
-import { POKEMON } from '../data/pokemon';
+import { evolutionFamily, POKEMON } from '../data/pokemon';
 import { validateDie } from './dice';
 import { FACES } from './labels';
 import type { FaceOverrides } from './overrides';
@@ -22,15 +22,16 @@ export function isValidPlayerSetup(p: unknown, requireFullMoves = false): boolea
   if (!moveIds.every((id) => typeof id === 'string' && MOVES[id]?.pokemonId === pokemonId)) return false;
   const diceOk = Array.isArray(dice) && dice.length > 0
     && dice.every((d) => Array.isArray(d) && d.every(Array.isArray) && validateDie(d).length === 0);
-  return diceOk && isValidEvoMoves(p.evoMoveIds);
+  return diceOk && isValidEvoMoves(p.evoMoveIds, pokemonId);
 }
 
 /** 進化型態的招式卡：key 是寶可夢 ID，值是那隻寶可夢的招式 */
-function isValidEvoMoves(v: unknown): boolean {
+function isValidEvoMoves(v: unknown, pokemonId: string): boolean {
   if (v === undefined) return true;
   if (!isObj(v)) return false;
+  const family = new Set(evolutionFamily(pokemonId));
   return Object.entries(v).every(([pid, ids]) =>
-    pid in POKEMON && Array.isArray(ids) && ids.length <= MOVES_PER_BATTLE && new Set(ids).size === ids.length
+    family.has(pid) && Array.isArray(ids) && ids.length <= MOVES_PER_BATTLE && new Set(ids).size === ids.length
     && ids.every((id) => typeof id === 'string' && MOVES[id]?.pokemonId === pid));
 }
 

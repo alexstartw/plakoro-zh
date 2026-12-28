@@ -94,6 +94,8 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
     && (!canEvolve || resolution.failed || evolvedValue !== null)
   );
 
+  const manualList = active ? manualTexts(move, resolution.triggered) : [];
+
   const confirm = () => {
     if (success === null) return;
     onConfirm({
@@ -103,11 +105,11 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
       resolution: resolution ?? undefined,
       lockTargetId: lockTarget ?? undefined,
       evolved: canEvolve ? Boolean(evolvedValue) : undefined,
-      adjust,
+      // 只有顯示「手動處理」時才送出手動調整，避免殘留的數值被套用
+      adjust: success && manualList.length > 0 ? adjust : undefined,
     });
   };
 
-  const manualList = active ? manualTexts(move, resolution.triggered) : [];
   const evolveName = canEvolve && evolvedValue && evolvesTo ? POKEMON[evolvesTo]?.nameZh : undefined;
 
   return (
@@ -141,8 +143,8 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
             faces={faces}
             canEvolve={canEvolve}
             evolved={evolved}
-            onSuccess={(v) => { setSuccess(v); setFaces([]); setLockTarget(null); }}
-            onFace={(i, f) => { setFaces((prev) => [...prev.slice(0, i), f]); setLockTarget(null); }}
+            onSuccess={(v) => { setSuccess(v); setFaces([]); setLockTarget(null); setAdjust(NO_ADJUST); }}
+            onFace={(i, f) => { setFaces((prev) => [...prev.slice(0, i), f]); setLockTarget(null); setAdjust(NO_ADJUST); }}
             onEvolved={setEvolved}
           />
         )}

@@ -27,6 +27,17 @@ export const POKEMON_LIST: readonly Pokemon[] = LIST;
 /** 可以直接選來對戰的寶可夢（進化後的型態要靠進化） */
 export const STARTER_POKEMON: readonly Pokemon[] = LIST.filter((p) => p.evolvesFrom === null);
 
+/** 整個進化家族的 ID（從最初型態到最終型態） */
+export function evolutionFamily(pokemonId: string): string[] {
+  let root = pokemonId;
+  const seen = new Set<string>();
+  while (POKEMON[root]?.evolvesFrom && !seen.has(root)) {
+    seen.add(root);
+    root = POKEMON[root].evolvesFrom as string;
+  }
+  return [root, ...evolutionLine(root).map((p) => p.id)];
+}
+
 /** 這隻寶可夢之後的進化型態（不含自己） */
 export function evolutionLine(pokemonId: string): Pokemon[] {
   const line: Pokemon[] = [];

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { defaultDiceFor } from '../data/pokemon';
 import {
-  applyTurn, availableMoves, createGame, currentDiceCount, endTurn, opponentLastMoveDamage,
+  applyTurn, availableMoves, createGame, currentDiceCount, endTurn, evolvePlayer, opponentLastMoveDamage,
   type GameState, type PlayerSetup, type TurnAction,
 } from './game';
 import { resolveMove } from './resolve';
@@ -196,5 +196,10 @@ describe('applyTurn', () => {
     const failed = { ...resolveMove({ move: MOVES['st04-01-06'], faces: [], attackerHp: 120, defenderType: '草', defenderWeakness: '草', defenderShield: 0, opponentLastMoveDamage: 0, params: {} }), failed: true };
     g = applyTurn(g, { moveId: 'st04-01-06', success: true, faces: ['down'], resolution: failed });
     expect(g.players.map((p) => p.hp)).toEqual([120, 120]);
+  });
+
+  it('falls back to default stage moves when stored picks are incomplete', () => {
+    const p = evolvePlayer({ ...createGame('simple', [{ pokemonId: 'bulbasaur', moveIds: ['es01-01-04', 'st01-01-01', 'st01-01-02', 'st01-01-03'], dice: defaultDiceFor('bulbasaur'), evoMoveIds: { ivysaur: [] } }, pika], 0).players[0] });
+    expect(p.moveIds).toHaveLength(4);
   });
 });

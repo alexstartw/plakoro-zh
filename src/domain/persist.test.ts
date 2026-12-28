@@ -43,4 +43,15 @@ describe('persist validation', () => {
     expect(isValidPrefs({ facing: true })).toBe(true);
     expect(isValidPrefs({ facing: 'yes' })).toBe(false);
   });
+
+  it('validates evolution move picks against the evolution family', () => {
+    const bulba = { pokemonId: 'bulbasaur', moveIds: [], dice: defaultDiceFor('bulbasaur') };
+    const ok = { ...bulba, evoMoveIds: { ivysaur: ['es01-02-01'] } };
+    expect(isValidSetup({ mode: 'simple', players: [ok, eevee], first: 0 })).toBe(true);
+    const wrong = { ...bulba, evoMoveIds: { charmeleon: [] } };
+    expect(isValidSetup({ mode: 'simple', players: [wrong, eevee], first: 0 })).toBe(false);
+    // 進化後 pokemonId 變成妙蛙草，原本的 key 仍然合法
+    const evolved = { ...ok, pokemonId: 'ivysaur', moveIds: ['es01-02-01', 'es01-02-02', 'es01-02-03', 'es01-02-04'] };
+    expect(isValidSetup({ mode: 'simple', players: [evolved, eevee], first: 0 })).toBe(true);
+  });
 });

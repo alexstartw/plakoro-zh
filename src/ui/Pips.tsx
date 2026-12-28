@@ -1,3 +1,4 @@
+import { FaceFigure } from './FaceFigure';
 import { ENERGY_COLOR, ENERGY_ZH, FACE_ZH } from '../domain/labels';
 import type { CostSymbol, DieFace, Face } from '../domain/types';
 
@@ -46,14 +47,8 @@ export function FaceChips({ faces, active }: { faces: readonly Face[]; active?: 
   );
 }
 
-/** 小方塊示意角色骰朝向 */
-export function FaceGlyph({ face }: { face: Face }) {
-  const rot: Record<Face, number> = { up: 0, down: 180, front: 0, back: 0, left: -90, right: 90 };
-  const mark = face === 'front' ? '◡' : face === 'back' ? '◠' : '▲';
-  return (
-    <span className={`glyph glyph-${face}`} style={{ transform: `rotate(${rot[face]}deg)` }} aria-hidden>
-      {mark}
-    </span>
-  );
+/** 角色骰朝向示意圖 */
+export function FaceGlyph({ face, size = 20 }: { face: Face; size?: number }) {
+  return <FaceFigure face={face} size={size} />;
 }
 

@@ -4,7 +4,7 @@ import { POKEMON } from '../data/pokemon';
 import {
   countEnergies, MAX_ENUMERATED_DICE, meetsCost, mostFrequentCount, rollDice, rollKoro, successProbability,
 } from '../domain/dice';
-import { currentDiceCount, opponentLastMoveDamage, type GameState, type TurnAction } from '../domain/game';
+import { BASE_DICE, currentDiceCount, opponentLastMoveDamage, type GameState, type TurnAction } from '../domain/game';
 import { ENERGY_ZH, FACE_ZH, FACES } from '../domain/labels';
 import { applyOverrides, type FaceOverrides } from '../domain/overrides';
 import { resolveMove, type ParamNeed, type ResolveParams } from '../domain/resolve';
@@ -90,7 +90,10 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
     <div className="sheet-backdrop" onClick={onClose}>
       <div className="sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`使用 ${move.nameZh}`}>
         <div className="sheet-top">
-          <span className="dice-count">本回合擲 <b>{diceCount}</b> 顆能量骰</span>
+          <span className="dice-count">
+            本回合擲 <b>{diceCount}</b> 顆能量骰
+            {diceCount > BASE_DICE && <small className="reroll">（先擲 {BASE_DICE} 顆，再擲 {diceCount - BASE_DICE} 顆）</small>}
+          </span>
           {isSim && diceCount <= MAX_ENUMERATED_DICE && <span className="prob">成功率 {(probability * 100).toFixed(1)}%</span>}
           <button className="btn ghost small" onClick={onClose}>取消</button>
         </div>
@@ -164,7 +167,7 @@ function ManualStep({ outcome, move, onOutcome }: { outcome: Outcome | null; mov
               const hits = move.koro.filter((k) => k.faces.includes(f)).length;
               return (
                 <button key={f} className={`face-btn ${outcome.face === f ? 'on' : ''} ${hits ? 'has' : ''}`} onClick={() => onOutcome({ success: true, face: f })}>
-                  <FaceGlyph face={f} />
+                  <FaceGlyph face={f} size={44} />
                   <span>{FACE_ZH[f]}</span>
                   {hits > 0 && <small>有效果</small>}
                 </button>
@@ -189,7 +192,7 @@ function SimStep({ roll, outcome, onRoll, showOpp }: { roll: SimRoll | null; out
       </div>
       <div className="rolled">
         <span className="label">角色骰</span>
-        <span className="face-chip on big"><FaceGlyph face={roll.face} />{FACE_ZH[roll.face]}</span>
+        <span className="face-chip on big"><FaceGlyph face={roll.face} size={36} />{FACE_ZH[roll.face]}</span>
       </div>
       {showOpp && (
         <div className="rolled">

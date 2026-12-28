@@ -146,6 +146,9 @@ function PlayerSetupPanel({ index, player, mode, overrides, onChange, onOverride
         <p className="poke-info">
           <TypeBadge type={pokemon.type} /> HP {pokemon.hp}・弱點 <TypeBadge type={pokemon.weakness} />
           <span className="muted">（{pokemon.set}）</span>
+          <a className="link ext" href={`https://pla-koro.com/moves?p=${encodeURIComponent(pokemon.nameZh)}`} target="_blank" rel="noopener noreferrer">
+            查看 PLAKORO 資料站 ↗
+          </a>
         </p>
       )}
       {pokemon && (

@@ -48,6 +48,7 @@ try {
   await page.locator('.area.p1 .tile.usable').first().click();
   await page.locator('.sheet .btn.ok').click();
   await page.locator('.face-btn', { hasText: '站立' }).click();
+  await page.locator('.face-grid').screenshot({ path: `${OUT}faces.png` });
   await page.locator('button', { hasText: '確認，套用結果' }).click();
   check('damage applied (啃咬 站立 = 40)', (await page.locator('.area.p2 .hp-num').textContent()) === '80');
   check('second turn rolls 3 dice', (await page.locator('.turn-dice').textContent())?.includes('×3'));

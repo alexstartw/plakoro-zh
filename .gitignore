@@ -5,3 +5,8 @@ coverage
 *.local
 tsconfig.tsbuildinfo
 e2e/shots
+
+# 第三方／官方圖片只留在本機，不進版控
+src/assets/koro/*
+src/assets/faces/*
+!src/assets/**/.gitkeep

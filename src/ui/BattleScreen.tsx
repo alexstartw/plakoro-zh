@@ -148,7 +148,7 @@ function PlayerArea({ index, state, overrides, photo, flipped, onPick, onView, o
     >
       <header className="area-head">
         <div className="who">
-          <KoroAvatar pokemonId={player.pokemonId} photo={photo} size={40} />
+          <KoroAvatar pokemonId={player.pokemonId} photo={photo} size={52} />
           <span className="player-tag">P{index + 1}</span>
           <strong>{pokemon.nameZh}</strong>
           <TypeBadge type={pokemon.type} />

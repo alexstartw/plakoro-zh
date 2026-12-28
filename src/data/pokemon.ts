@@ -1,33 +1,55 @@
-import type { Die, Energy, Pokemon } from '../domain/types';
 import { defaultDie } from '../domain/dice';
+import type { Die, Energy, MoveType, Pokemon } from '../domain/types';
 import { MOVE_LIST } from './moves';
+import raw from './plakoro.json';
 
 const movesOf = (id: string) => MOVE_LIST.filter((m) => m.pokemonId === id).map((m) => m.id);
 
-const LIST: Pokemon[] = [
-  { id: 'ST01', nameJa: 'フシギダネ', nameZh: '妙蛙種子', type: '草', hp: 120, weakness: '炎', set: '入門組 01', moveIds: movesOf('ST01') },
-  { id: 'ST02', nameJa: 'ヒトカゲ', nameZh: '小火龍', type: '炎', hp: 120, weakness: '水', set: '入門組 02', moveIds: movesOf('ST02') },
-  { id: 'ST03', nameJa: 'ゼニガメ', nameZh: '傑尼龜', type: '水', hp: 120, weakness: '雷', set: '入門組 03', moveIds: movesOf('ST03') },
-  { id: 'ST04', nameJa: 'ピカチュウ', nameZh: '皮卡丘', type: '雷', hp: 120, weakness: '闘', set: '入門組 04', moveIds: movesOf('ST04') },
-  { id: 'ST05', nameJa: 'イーブイ', nameZh: '伊布', type: '無', hp: 120, weakness: '闘', set: '入門組 05', moveIds: movesOf('ST05') },
-  { id: 'ST06', nameJa: 'ミュウ', nameZh: '夢幻', type: '超', hp: 120, weakness: '悪', set: '入門組 06', moveIds: movesOf('ST06') },
-];
+const LIST: Pokemon[] = raw.pokemon.map((p) => {
+  const evolvesFrom = raw.pokemon.find((x) => x.nameZh === p.evolvesFrom)?.id ?? null;
+  const evolvesTo = raw.pokemon.find((x) => x.nameZh === p.evolvesTo)?.id ?? null;
+  return {
+    id: p.id,
+    nameZh: p.nameZh,
+    nameJa: p.nameJa,
+    type: p.type as MoveType,
+    hp: p.hp,
+    weakness: p.weakness as MoveType,
+    dice: p.dice,
+    evolvesFrom,
+    evolvesTo,
+    moveIds: movesOf(p.id),
+  };
+});
 
 export const POKEMON: Readonly<Record<string, Pokemon>> = Object.fromEntries(LIST.map((p) => [p.id, p]));
 export const POKEMON_LIST: readonly Pokemon[] = LIST;
+/** 可以直接選來對戰的寶可夢（進化後的型態要靠進化） */
+export const STARTER_POKEMON: readonly Pokemon[] = LIST.filter((p) => p.evolvesFrom === null);
 
-/** 預設骰面用的 [主要能量, 次要能量] */
-const DICE_HINT: Readonly<Record<string, readonly [Energy, Energy]>> = {
-  ST01: ['草', '悪'],
-  ST02: ['炎', '鋼'],
-  ST03: ['水', '闘'],
-  ST04: ['雷', '鋼'],
-  ST05: ['空', '鋼'],
-  ST06: ['超', '雷'],
-};
+/** 這隻寶可夢之後的進化型態（不含自己） */
+export function evolutionLine(pokemonId: string): Pokemon[] {
+  const line: Pokemon[] = [];
+  let next = POKEMON[pokemonId]?.evolvesTo;
+  while (next && POKEMON[next]) {
+    line.push(POKEMON[next]);
+    next = POKEMON[next].evolvesTo;
+  }
+  return line;
+}
 
+/** 依招式需求中最常出現的兩種能量，產生預設骰面 */
 export function defaultDiceFor(pokemonId: string): Die[] {
-  const [main, secondary] = DICE_HINT[pokemonId] ?? ['空', '鋼'];
+  const counts = new Map<Energy, number>();
+  for (const id of POKEMON[pokemonId]?.moveIds ?? []) {
+    for (const c of MOVE_LIST.find((m) => m.id === id)?.cost ?? []) {
+      if (c !== '無' && c !== '竜') counts.set(c, (counts.get(c) ?? 0) + 1);
+    }
+  }
+  const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([e]) => e);
+  const main: Energy = ranked[0] ?? '空';
+  const secondary: Energy = ranked.find((e) => e !== main) ?? '鋼';
   const die = defaultDie(main, secondary);
   return [die, die, die];
 }
+

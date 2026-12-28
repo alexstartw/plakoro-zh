@@ -28,7 +28,24 @@ export type Effect =
   /** 傷害改為對手最後選擇的招式上標示的傷害 */
   | { readonly kind: 'reflect' }
   | { readonly kind: 'multiplyDamage'; readonly factor: number }
-  | { readonly kind: 'ignoreWeakness' };
+  | { readonly kind: 'ignoreWeakness' }
+  /** 這個朝向會讓招式失敗 */
+  | { readonly kind: 'fail' }
+  /** 這個招式總共擲 count 次角色骰 */
+  | { readonly kind: 'koroRolls'; readonly count: number }
+  /** 每次角色骰符合，追加傷害 */
+  | { readonly kind: 'addPerHit'; readonly amount: number }
+  /** 對手是指定屬性時追加傷害 */
+  | { readonly kind: 'addIfOppType'; readonly type: MoveType; readonly amount: number }
+  /** 對手下一回合，自己不會受到招式傷害 */
+  | { readonly kind: 'immune' }
+  | { readonly kind: 'healFull' }
+  /** 進化機會：擲出〔進化〕就進化 */
+  | { readonly kind: 'evolve' }
+  /** 自己再進行一個回合 */
+  | { readonly kind: 'extraTurn' }
+  /** App 無法自動處理，需玩家手動套用 */
+  | { readonly kind: 'manual' };
 
 export interface KoroEffect {
   readonly faces: readonly Face[];
@@ -42,7 +59,8 @@ export interface Move {
   readonly nameJa: string;
   readonly nameZh: string;
   readonly pokemonId: string;
-  readonly type: MoveType;
+  /** null = 無屬性（例如進化機會） */
+  readonly type: MoveType | null;
   readonly cost: readonly CostSymbol[];
   /** null = 卡面無傷害（「-」） */
   readonly damage: number | null;
@@ -50,6 +68,10 @@ export interface Move {
   readonly effectJa?: string;
   readonly effectZh?: string;
   readonly koro: readonly KoroEffect[];
+  /** 取得途徑（例：啟程套組 皮卡丘 04） */
+  readonly groups: readonly string[];
+  /** PLAKORO 原創招式（中文名為資料站翻譯） */
+  readonly original?: boolean;
   readonly note?: string;
 }
 
@@ -59,8 +81,11 @@ export interface Pokemon {
   readonly nameZh: string;
   readonly type: MoveType;
   readonly hp: number;
-  readonly weakness: Energy;
-  readonly set: string;
+  readonly weakness: MoveType;
+  /** 擲幾顆能量骰（進化後 4／5 顆） */
+  readonly dice: number;
+  readonly evolvesFrom: string | null;
+  readonly evolvesTo: string | null;
   readonly moveIds: readonly string[];
 }
 

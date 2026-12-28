@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react';
-import { ENERGY_COLOR, ENERGY_ZH, FACE_ZH, FACES } from '../domain/labels';
+import { FACE_ZH, FACES, typeColor, typeName } from '../domain/labels';
 import type { Face, Move } from '../domain/types';
 import { CostRow, FaceChips, FaceGlyph } from './Pips';
 
@@ -15,8 +15,8 @@ interface Props {
 
 export function TypeBadge({ type }: { type: Move['type'] }) {
   return (
-    <span className="type-badge" style={{ background: ENERGY_COLOR[type] }}>
-      {ENERGY_ZH[type]}
+    <span className="type-badge" style={{ background: typeColor(type) }}>
+      {typeName(type)}
     </span>
   );
 }
@@ -26,11 +26,14 @@ export function MoveCard({ move, triggered = [], activeFace, overridden, onToggl
   const [editing, setEditing] = useState(false);
 
   return (
-    <article className="move-card" style={{ '--type': ENERGY_COLOR[move.type] } as CSSProperties}>
+    <article className="move-card" style={{ '--type': typeColor(move.type) } as CSSProperties}>
       <header className="move-card-head">
         <div>
           <h3 className="move-name">{move.nameZh}</h3>
-          <div className="move-name-ja">{move.nameJa}</div>
+          <div className="move-name-ja">
+            {move.nameJa}
+            {move.original && <em className="tag" title="PLAKORO 原創招式，中文名為資料站翻譯">原創</em>}
+          </div>
         </div>
         <div className="move-dmg">
           <span className="num">{move.damage ?? '—'}</span>
@@ -87,7 +90,7 @@ export function MoveCard({ move, triggered = [], activeFace, overridden, onToggl
       {move.note && <p className="move-note">⚠ {move.note}</p>}
 
       <footer className="move-card-foot">
-        <span className="muted">{move.id}</span>
+        <span className="muted">{move.groups[0] ?? move.id}{move.groups.length > 1 ? ` 等 ${move.groups.length} 處` : ''}</span>
         <button className="link" onClick={() => setShowJa((v) => !v)}>
           {showJa ? '顯示中文' : '對照日文'}
         </button>

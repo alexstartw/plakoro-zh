@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { MOVES } from '../data/moves';
+import { manualTexts, MOVES } from '../data/moves';
 import { POKEMON } from '../data/pokemon';
 import {
   countEnergies, MAX_ENUMERATED_DICE, meetsCost, mostFrequentCount, rollDice, rollKoro, successProbability,
@@ -7,10 +7,13 @@ import {
 import { BASE_DICE, currentDiceCount, opponentLastMoveDamage, type GameState, type TurnAction } from '../domain/game';
 import { ENERGY_ZH, FACE_ZH, FACES } from '../domain/labels';
 import { applyOverrides, type FaceOverrides } from '../domain/overrides';
-import { resolveMove, type ParamNeed, type ResolveParams } from '../domain/resolve';
+import { koroRollCount, resolveMove, type ParamNeed, type ResolveParams, type Resolution } from '../domain/resolve';
 import type { DieFace, Face, Move } from '../domain/types';
 import { MoveCard } from './MoveCard';
 import { DieFaceView, FaceGlyph } from './Pips';
+
+/** 進化骰擲出〔進化〕的機率（實際面數未確認，暫定 1/2） */
+export const EVOLVE_CHANCE = 0.5;
 
 interface Props {
   state: GameState;
@@ -22,23 +25,35 @@ interface Props {
 
 interface SimRoll {
   readonly dice: readonly DieFace[];
-  readonly face: Face;
+  readonly faces: readonly Face[];
   readonly oppDice: readonly DieFace[];
+  readonly evolved: boolean;
 }
 
-type Outcome = { success: false } | { success: true; face: Face | null };
+interface Adjust { readonly selfHp: number; readonly oppHp: number }
+const NO_ADJUST: Adjust = { selfHp: 0, oppHp: 0 };
+
+const isEvolveMove = (m: Move) => m.effects.some((e) => e.kind === 'evolve');
 
 export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Props) {
   const attacker = state.players[state.current];
   const defender = state.players[1 - state.current];
+  const defenderPokemon = POKEMON[defender.pokemonId];
   const move = applyOverrides(MOVES[moveId], overrides);
   const diceCount = currentDiceCount(state);
+  const rollCount = koroRollCount(move);
+  const noCost = move.cost.length === 0;
+  const evolvesTo = POKEMON[attacker.pokemonId]?.evolvesTo ?? null;
+  const canEvolve = isEvolveMove(move) && evolvesTo !== null;
   const isSim = state.mode === 'sim';
 
-  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [success, setSuccess] = useState<boolean | null>(noCost && !isSim ? true : null);
+  const [faces, setFaces] = useState<Face[]>([]);
+  const [evolved, setEvolved] = useState<boolean | null>(null);
   const [roll, setRoll] = useState<SimRoll | null>(null);
   const [manualParams, setManualParams] = useState<ResolveParams>({});
   const [lockTarget, setLockTarget] = useState<string | null>(null);
+  const [adjust, setAdjust] = useState<Adjust>(NO_ADJUST);
 
   const probability = useMemo(
     () => successProbability(attacker.dice, diceCount, move.cost),
@@ -49,13 +64,13 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
     ? { rolledEnergy: countFor(move, roll.dice), psychoCount: mostFrequentCount(roll.oppDice) }
     : manualParams;
 
-  const face = outcome?.success ? outcome.face : null;
-  const resolution = outcome?.success && face !== null
+  const resolution: Resolution | null = success && faces.length === rollCount
     ? resolveMove({
       move,
-      face,
+      faces,
       attackerHp: attacker.hp,
-      defenderWeakness: POKEMON[defender.pokemonId].weakness,
+      defenderType: defenderPokemon.type,
+      defenderWeakness: defenderPokemon.weakness,
       defenderShield: defender.shield,
       opponentLastMoveDamage: opponentLastMoveDamage(state),
       params,
@@ -64,49 +79,75 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
 
   const doRoll = () => {
     const dice = rollDice(attacker.dice, diceCount);
-    const koroFace = rollKoro();
-    const oppDice = rollDice(defender.dice, 3);
-    setRoll({ dice, face: koroFace, oppDice });
-    setOutcome(meetsCost(dice, move.cost) ? { success: true, face: koroFace } : { success: false });
+    const rolledFaces = Array.from({ length: rollCount }, () => rollKoro());
+    setRoll({ dice, faces: rolledFaces, oppDice: rollDice(defender.dice, BASE_DICE), evolved: Math.random() < EVOLVE_CHANCE });
+    setSuccess(meetsCost(dice, move.cost));
+    setFaces(rolledFaces);
   };
 
-  const needsLock = resolution?.lockOppMove ?? false;
-  const missing = resolution?.needs ?? [];
-  const canConfirm = outcome !== null
-    && (!outcome.success || (face !== null && missing.length === 0 && (!needsLock || lockTarget !== null)));
+  const evolvedValue = roll ? roll.evolved : evolved;
+  const active = resolution !== null && !resolution.failed;
+  const needsLock = active && resolution.lockOppMove;
+  const canConfirm = success === false || (
+    resolution !== null && resolution.needs.length === 0
+    && (!needsLock || lockTarget !== null)
+    && (!canEvolve || resolution.failed || evolvedValue !== null)
+  );
 
   const confirm = () => {
-    if (!outcome) return;
+    if (success === null) return;
     onConfirm({
       moveId,
-      success: outcome.success,
-      face,
+      success,
+      faces: success ? faces : [],
       resolution: resolution ?? undefined,
       lockTargetId: lockTarget ?? undefined,
+      evolved: canEvolve ? Boolean(evolvedValue) : undefined,
+      adjust,
     });
   };
+
+  const manualList = active ? manualTexts(move, resolution.triggered) : [];
+  const evolveName = canEvolve && evolvedValue && evolvesTo ? POKEMON[evolvesTo]?.nameZh : undefined;
 
   return (
     <div className="sheet-backdrop" onClick={onClose}>
       <div className="sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`使用 ${move.nameZh}`}>
         <div className="sheet-top">
           <span className="dice-count">
-            本回合擲 <b>{diceCount}</b> 顆能量骰
-            {diceCount > BASE_DICE && <small className="reroll">（先擲 {BASE_DICE} 顆，再擲 {diceCount - BASE_DICE} 顆）</small>}
+            {noCost ? '不需要能量' : <>本回合擲 <b>{diceCount}</b> 顆能量骰</>}
+            {!noCost && diceCount > BASE_DICE && <small className="reroll">（先擲 {BASE_DICE} 顆，再擲 {diceCount - BASE_DICE} 顆）</small>}
           </span>
-          {isSim && diceCount <= MAX_ENUMERATED_DICE && <span className="prob">成功率 {(probability * 100).toFixed(1)}%</span>}
+          {isSim && !noCost && diceCount <= MAX_ENUMERATED_DICE && <span className="prob">成功率 {(probability * 100).toFixed(1)}%</span>}
           <button className="btn ghost small" onClick={onClose}>取消</button>
         </div>
 
-        <MoveCard move={move} triggered={resolution?.triggered ?? []} activeFace={face} />
+        <MoveCard move={move} triggered={resolution?.triggered ?? []} activeFace={faces.length === 1 ? faces[0] : null} />
 
         {isSim ? (
-          <SimStep roll={roll} outcome={outcome} onRoll={doRoll} showOpp={resolution ? paramsUsed(move, resolution.triggered).some((p) => p.key === 'psychoCount') : false} />
+          <SimStep
+            roll={roll}
+            success={success}
+            onRoll={doRoll}
+            canEvolve={canEvolve}
+            showOpp={active && paramsUsed(move, resolution.triggered).some((p) => p.key === 'psychoCount')}
+          />
         ) : (
-          <ManualStep outcome={outcome} move={move} onOutcome={(o) => { setOutcome(o); setLockTarget(null); }} />
+          <ManualStep
+            move={move}
+            noCost={noCost}
+            rollCount={rollCount}
+            success={success}
+            faces={faces}
+            canEvolve={canEvolve}
+            evolved={evolved}
+            onSuccess={(v) => { setSuccess(v); setFaces([]); setLockTarget(null); }}
+            onFace={(i, f) => { setFaces((prev) => [...prev.slice(0, i), f]); setLockTarget(null); }}
+            onEvolved={setEvolved}
+          />
         )}
 
-        {!isSim && resolution && (
+        {!isSim && active && (
           <ParamInputs needs={paramsUsed(move, resolution.triggered)} params={manualParams} onChange={setManualParams} />
         )}
 
@@ -123,11 +164,13 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
           </div>
         )}
 
-        {resolution && <Breakdown lines={resolution.breakdown} damage={resolution.damage} selfDamage={resolution.selfDamage} heal={resolution.heal} />}
+        {manualList.length > 0 && <ManualNotes texts={manualList} adjust={adjust} onAdjust={setAdjust} />}
 
-        {outcome && (
+        {resolution && <Breakdown resolution={resolution} evolveTo={evolveName} />}
+
+        {success !== null && (
           <button className="btn primary big" disabled={!canConfirm} onClick={confirm}>
-            {outcome.success ? '確認，套用結果' : '確認失敗，換對手'}
+            {success ? '確認，套用結果' : '確認失敗，換對手'}
           </button>
         )}
       </div>
@@ -151,22 +194,40 @@ function paramsUsed(move: Move, rows?: readonly number[]): ParamNeed[] {
   });
 }
 
-function ManualStep({ outcome, move, onOutcome }: { outcome: Outcome | null; move: Move; onOutcome: (o: Outcome) => void }) {
+interface ManualProps {
+  move: Move;
+  noCost: boolean;
+  rollCount: number;
+  success: boolean | null;
+  faces: readonly Face[];
+  canEvolve: boolean;
+  evolved: boolean | null;
+  onSuccess: (v: boolean) => void;
+  onFace: (index: number, f: Face) => void;
+  onEvolved: (v: boolean) => void;
+}
+
+function ManualStep({ move, noCost, rollCount, success, faces, canEvolve, evolved, onSuccess, onFace, onEvolved }: ManualProps) {
+  const pickers = success ? Math.min(rollCount, faces.length + 1) : 0;
   return (
     <div className="step">
-      <p className="step-title">擲完實體骰子後：能量有湊齊嗎？</p>
-      <div className="btn-row">
-        <button className={`btn ok ${outcome?.success ? 'on' : ''}`} onClick={() => onOutcome({ success: true, face: null })}>成功</button>
-        <button className={`btn ng ${outcome && !outcome.success ? 'on' : ''}`} onClick={() => onOutcome({ success: false })}>失敗</button>
-      </div>
-      {outcome?.success && (
+      {!noCost && (
         <>
-          <p className="step-title">角色骰的朝向是？</p>
+          <p className="step-title">擲完實體骰子後：能量有湊齊嗎？</p>
+          <div className="btn-row">
+            <button className={`btn ok ${success ? 'on' : ''}`} onClick={() => onSuccess(true)}>成功</button>
+            <button className={`btn ng ${success === false ? 'on' : ''}`} onClick={() => onSuccess(false)}>失敗</button>
+          </div>
+        </>
+      )}
+      {Array.from({ length: pickers }, (_, i) => (
+        <div key={i} className="step">
+          <p className="step-title">{rollCount > 1 ? `第 ${i + 1} 次角色骰（共 ${rollCount} 次）` : '角色骰的朝向是？'}</p>
           <div className="face-grid">
             {FACES.map((f) => {
               const hits = move.koro.filter((k) => k.faces.includes(f)).length;
               return (
-                <button key={f} className={`face-btn ${outcome.face === f ? 'on' : ''} ${hits ? 'has' : ''}`} onClick={() => onOutcome({ success: true, face: f })}>
+                <button key={f} className={`face-btn ${faces[i] === f ? 'on' : ''} ${hits ? 'has' : ''}`} onClick={() => onFace(i, f)}>
                   <FaceGlyph face={f} size={44} />
                   <span>{FACE_ZH[f]}</span>
                   {hits > 0 && <small>有效果</small>}
@@ -174,38 +235,64 @@ function ManualStep({ outcome, move, onOutcome }: { outcome: Outcome | null; mov
               );
             })}
           </div>
-        </>
+        </div>
+      ))}
+      {success && canEvolve && faces.length === rollCount && (
+        <div className="step">
+          <p className="step-title">進化骰擲出〔進化〕了嗎？</p>
+          <div className="btn-row">
+            <button className={`btn ok ${evolved ? 'on' : ''}`} onClick={() => onEvolved(true)}>進化！</button>
+            <button className={`btn ng ${evolved === false ? 'on' : ''}`} onClick={() => onEvolved(false)}>沒有</button>
+          </div>
+        </div>
       )}
     </div>
   );
 }
 
-function SimStep({ roll, outcome, onRoll, showOpp }: { roll: SimRoll | null; outcome: Outcome | null; onRoll: () => void; showOpp: boolean }) {
-  if (!roll) {
-    return <button className="btn roll big" onClick={onRoll}>🎲 擲骰！</button>;
-  }
+interface SimProps {
+  roll: SimRoll | null;
+  success: boolean | null;
+  onRoll: () => void;
+  showOpp: boolean;
+  canEvolve: boolean;
+}
+
+function SimStep({ roll, success, onRoll, showOpp, canEvolve }: SimProps) {
+  if (!roll) return <button className="btn roll big" onClick={onRoll}>🎲 擲骰！</button>;
   return (
     <div className="step roll-result">
-      <div className="rolled">
-        <span className="label">能量骰</span>
-        {roll.dice.map((f, i) => <DieFaceView key={i} face={f} />)}
-      </div>
+      {roll.dice.length > 0 && (
+        <div className="rolled">
+          <span className="label">能量骰</span>
+          {roll.dice.map((f, i) => <DieFaceView key={i} face={f} />)}
+        </div>
+      )}
       <div className="rolled">
         <span className="label">角色骰</span>
-        <span className="face-chip on big"><FaceGlyph face={roll.face} size={36} />{FACE_ZH[roll.face]}</span>
+        {roll.faces.map((f, i) => (
+          <span key={i} className="face-chip on big"><FaceGlyph face={f} size={36} />{FACE_ZH[f]}</span>
+        ))}
       </div>
+      {canEvolve && (
+        <div className="rolled">
+          <span className="label">進化骰</span>
+          <span className={`face-chip big ${roll.evolved ? 'on' : ''}`}>{roll.evolved ? '〔進化〕' : '沒有進化'}</span>
+        </div>
+      )}
       {showOpp && (
         <div className="rolled">
           <span className="label">對手擲</span>
           {roll.oppDice.map((f, i) => <DieFaceView key={i} face={f} />)}
         </div>
       )}
-      <p className={`verdict ${outcome?.success ? 'ok' : 'ng'}`}>{outcome?.success ? '成功！' : '失敗…能量不足'}</p>
+      <p className={`verdict ${success ? 'ok' : 'ng'}`}>{success ? '成功！' : '失敗…能量不足'}</p>
     </div>
   );
 }
 
 function ParamInputs({ needs, params, onChange }: { needs: readonly ParamNeed[]; params: ResolveParams; onChange: (p: ResolveParams) => void }) {
+  if (needs.length === 0) return null;
   return (
     <div className="params">
       {needs.map((n) => {
@@ -225,15 +312,38 @@ function ParamInputs({ needs, params, onChange }: { needs: readonly ParamNeed[];
   );
 }
 
-function Breakdown({ lines, damage, selfDamage, heal }: { lines: readonly string[]; damage: number; selfDamage: number; heal: number }) {
+function ManualNotes({ texts, adjust, onAdjust }: { texts: readonly string[]; adjust: Adjust; onAdjust: (a: Adjust) => void }) {
+  const step = (key: keyof Adjust, delta: number) => onAdjust({ ...adjust, [key]: adjust[key] + delta });
+  const row = (key: keyof Adjust, label: string) => (
+    <div className="stepper">
+      <small>{label}</small>
+      <button className="btn small" onClick={() => step(key, -10)}>−10</button>
+      <b className="num">{adjust[key] > 0 ? `+${adjust[key]}` : adjust[key]}</b>
+      <button className="btn small" onClick={() => step(key, 10)}>＋10</button>
+    </div>
+  );
+  return (
+    <div className="manual-notes">
+      <p className="step-title">⚠ 以下效果請手動處理</p>
+      <ul>{texts.map((t, i) => <li key={i}>{t}</li>)}</ul>
+      <p className="muted">需要的話可以手動調整 HP（負數 = 扣血）：</p>
+      {row('oppHp', '對手 HP')}
+      {row('selfHp', '自己 HP')}
+    </div>
+  );
+}
+
+function Breakdown({ resolution: r, evolveTo }: { resolution: Resolution; evolveTo?: string }) {
   return (
     <div className="breakdown">
-      <ul>{lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
+      <ul>{r.breakdown.map((l, i) => <li key={i}>{l}</li>)}</ul>
       <div className="totals">
-        <span>對手 <b className="num dmg">-{damage}</b></span>
-        {selfDamage > 0 && <span>自己 <b className="num dmg">-{selfDamage}</b></span>}
-        {heal > 0 && <span>回復 <b className="num heal">+{heal}</b></span>}
+        {r.failed ? <span>招式失敗，沒有效果</span> : <span>對手 <b className="num dmg">-{r.damage}</b></span>}
+        {r.selfDamage > 0 && <span>自己 <b className="num dmg">-{r.selfDamage}</b></span>}
+        {r.heal > 0 && <span>回復 <b className="num heal">+{r.heal >= 999 ? '全部' : r.heal}</b></span>}
       </div>
+      {evolveTo && <p className="evolve-note">✨ 進化成{evolveTo}！HP 上限提高、HP +30</p>}
+      {!r.failed && r.extraTurn && <p className="evolve-note">🔁 自己再進行一個回合</p>}
     </div>
   );
 }

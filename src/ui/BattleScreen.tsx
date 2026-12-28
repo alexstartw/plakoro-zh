@@ -4,7 +4,7 @@ import { POKEMON } from '../data/pokemon';
 import {
   availableMoves, currentDiceCount, type GameState, type PlayerIndex, type TurnAction,
 } from '../domain/game';
-import { ENERGY_COLOR, FACE_ZH } from '../domain/labels';
+import { ENERGY_COLOR, FACE_ZH, typeColor } from '../domain/labels';
 import { applyOverrides, type FaceOverrides } from '../domain/overrides';
 import { MoveCard, TypeBadge } from './MoveCard';
 import { CostRow } from './Pips';
@@ -179,7 +179,7 @@ function PlayerArea({ index, state, overrides, photo, flipped, onPick, onView, o
             <button
               key={id}
               className={`tile ${usable ? 'usable' : ''} ${disabledReason ? 'disabled' : ''}`}
-              style={{ '--type': ENERGY_COLOR[move.type] } as CSSProperties}
+              style={{ '--type': typeColor(move.type) } as CSSProperties}
               onClick={() => (usable ? onPick(id) : onView(id))}
             >
               <span className="tile-name">{move.nameZh}</span>

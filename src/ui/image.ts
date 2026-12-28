@@ -24,6 +24,9 @@ export async function photoToDataUrl(file: File): Promise<string> {
   canvas.height = PHOTO_SIZE;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('瀏覽器不支援圖片處理');
+  // JPEG 沒有透明度：先鋪白底，避免透明 PNG 變成黑色
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(
     img,
     (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side,

@@ -1,14 +1,18 @@
-import type { CostSymbol, Energy, Face } from './types';
+import type { CostSymbol, Energy, Face, MoveType } from './types';
 
 export const ENERGY_ZH: Readonly<Record<CostSymbol, string>> = {
   草: '草', 炎: '火', 水: '水', 雷: '雷', 超: '超', 闘: '鬥',
-  悪: '惡', 鋼: '鋼', 竜: '龍', 空: '空', 無: '無色',
+  悪: '惡', 鋼: '鋼', 竜: '龍', 空: '飛', 無: '無色',
 };
 
 export const ENERGY_COLOR: Readonly<Record<CostSymbol, string>> = {
   草: '#3f9e4d', 炎: '#e4572e', 水: '#2e86de', 雷: '#f2c12e', 超: '#a259c9',
   闘: '#c06a35', 悪: '#3a3d4a', 鋼: '#8797a6', 竜: '#c7a03a', 空: '#5fbfd4', 無: '#d8d0bd',
 };
+
+const NO_TYPE_COLOR = '#bdb6a6';
+export const typeColor = (t: MoveType | null): string => (t ? ENERGY_COLOR[t] : NO_TYPE_COLOR);
+export const typeName = (t: MoveType | null): string => (t ? ENERGY_ZH[t] : '無屬性');
 
 /** 骰面第 1 面可用的能量 */
 export const FACE1_ENERGIES: readonly Energy[] = ['草', '炎', '水', '雷', '鋼'];

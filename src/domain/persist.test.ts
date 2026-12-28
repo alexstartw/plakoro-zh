@@ -3,8 +3,8 @@ import { defaultDiceFor } from '../data/pokemon';
 import { createGame, type PlayerSetup } from './game';
 import { isValidGameState, isValidHistory, isValidOverrides, isValidPrefs, isValidSetup } from './persist';
 
-const pika: PlayerSetup = { pokemonId: 'ST04', moveIds: ['STW04-001', 'STW04-002', 'STW04-003', 'STW04-004'], dice: defaultDiceFor('ST04') };
-const eevee: PlayerSetup = { pokemonId: 'ST05', moveIds: ['STW05-001', 'STW05-002', 'STW05-003', 'STW05-004'], dice: defaultDiceFor('ST05') };
+const pika: PlayerSetup = { pokemonId: 'pikachu', moveIds: ['st04-01-01', 'st04-01-02', 'st04-01-03', 'st04-01-04'], dice: defaultDiceFor('pikachu') };
+const eevee: PlayerSetup = { pokemonId: 'eevee', moveIds: ['st05-01-01', 'st05-01-02', 'st05-01-03', 'st05-01-04'], dice: defaultDiceFor('eevee') };
 const roundTrip = <T,>(v: T): unknown => JSON.parse(JSON.stringify(v));
 
 describe('persist validation', () => {
@@ -22,12 +22,12 @@ describe('persist validation', () => {
     const players = g.players as Record<string, unknown>[];
     expect(isValidGameState({ ...g, players: [{ ...players[0], lastMoveId: 'NOPE' }, players[1]] })).toBe(false);
     expect(isValidGameState({ ...g, players: [{ ...players[0], hp: 999 }, players[1]] })).toBe(false);
-    expect(isValidGameState({ ...g, players: [{ ...players[0], moveIds: ['STW04-001'] }, players[1]] })).toBe(false);
+    expect(isValidGameState({ ...g, players: [{ ...players[0], moveIds: ['st04-01-01'] }, players[1]] })).toBe(false);
   });
 
   it('rejects setups with bad first player or duplicate moves', () => {
     expect(isValidSetup({ mode: 'simple', players: [pika, eevee], first: 3 })).toBe(false);
-    const dup = { ...pika, moveIds: ['STW04-001', 'STW04-001'] };
+    const dup = { ...pika, moveIds: ['st04-01-01', 'st04-01-01'] };
     expect(isValidSetup({ mode: 'simple', players: [dup, eevee], first: 0 })).toBe(false);
   });
 
@@ -37,8 +37,8 @@ describe('persist validation', () => {
   });
 
   it('validates overrides and prefs', () => {
-    expect(isValidOverrides({ 'STW04-007': [['up', 'left']] })).toBe(true);
-    expect(isValidOverrides({ 'STW04-007': [[5]] })).toBe(false);
+    expect(isValidOverrides({ 'st04-01-07': [['up', 'left']] })).toBe(true);
+    expect(isValidOverrides({ 'st04-01-07': [[5]] })).toBe(false);
     expect(isValidOverrides({ NOPE: [] })).toBe(false);
     expect(isValidPrefs({ facing: true })).toBe(true);
     expect(isValidPrefs({ facing: 'yes' })).toBe(false);

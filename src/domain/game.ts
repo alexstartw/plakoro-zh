@@ -9,16 +9,22 @@ export type Mode = 'simple' | 'sim';
 export type PlayerIndex = 0 | 1;
 
 export const BASE_DICE = 3;
+/** 進化時 HP 回復量（上限也隨進化型態提高） */
+export const EVOLVE_HEAL = 30;
 
 export interface PlayerSetup {
   readonly pokemonId: string;
   readonly moveIds: readonly string[];
   readonly dice: readonly Die[];
+  /** 進化後各型態使用的招式卡（key = 寶可夢 ID） */
+  readonly evoMoveIds?: Readonly<Record<string, readonly string[]>>;
 }
 
 export interface PlayerState extends PlayerSetup {
   readonly hp: number;
   readonly maxHp: number;
+  /** 一般回合擲幾顆能量骰（進化後增加） */
+  readonly baseDice: number;
   readonly lastMoveId: string | null;
   /** 對手回合中自己受到的減傷，在自己回合開始時清除 */
   readonly shield: number;
@@ -48,10 +54,15 @@ export interface GameState {
 
 export interface TurnAction {
   readonly moveId: string;
+  /** 能量是否湊齊 */
   readonly success: boolean;
-  readonly face: Face | null;
+  readonly faces: readonly Face[];
   readonly resolution?: Resolution;
   readonly lockTargetId?: string;
+  /** 進化骰是否擲出〔進化〕 */
+  readonly evolved?: boolean;
+  /** 手動調整（無法自動處理的效果）：正數 = 增加 HP */
+  readonly adjust?: { readonly selfHp: number; readonly oppHp: number };
 }
 
 export interface MoveAvailability {
@@ -60,13 +71,16 @@ export interface MoveAvailability {
 }
 
 const other = (p: PlayerIndex): PlayerIndex => (p === 0 ? 1 : 0);
+const clampHp = (hp: number, max: number) => Math.min(max, Math.max(0, hp));
 
 function initPlayer(setup: PlayerSetup): PlayerState {
-  const hp = POKEMON[setup.pokemonId]?.hp ?? 120;
+  const pokemon = POKEMON[setup.pokemonId];
+  const hp = pokemon?.hp ?? 120;
   return {
     ...setup,
     hp,
     maxHp: hp,
+    baseDice: pokemon?.dice ?? BASE_DICE,
     lastMoveId: null,
     shield: 0,
     pendingDiceDelta: 0,
@@ -76,10 +90,10 @@ function initPlayer(setup: PlayerSetup): PlayerState {
   };
 }
 
-function startTurn(p: PlayerState): PlayerState {
+function startTurn(p: PlayerState, keepShield = false): PlayerState {
   return {
     ...p,
-    shield: 0,
+    shield: keepShield ? p.shield : 0,
     turnDiceDelta: p.pendingDiceDelta,
     pendingDiceDelta: 0,
     turnLockId: p.pendingLockId,
@@ -109,9 +123,16 @@ export function endTurn(state: GameState): GameState {
   return { ...moved, current: next, turn: state.turn + 1, repeatMoveId: null };
 }
 
+/** 同一位玩家再進行一個回合（對手還沒行動，減傷保留） */
+function extraTurn(state: GameState): GameState {
+  const cur = state.current;
+  const p = startTurn(finishTurn(state.players[cur]), true);
+  return { ...withPlayers(state, cur, p, state.players[other(cur)]), turn: state.turn + 1, repeatMoveId: null };
+}
+
 export function currentDiceCount(state: GameState): number {
   const p = state.players[state.current];
-  return diceForTurn({ base: BASE_DICE, delta: p.turnDiceDelta, isFirstTurn: state.turn === 1 });
+  return diceForTurn({ base: p.baseDice, delta: p.turnDiceDelta, isFirstTurn: state.turn === 1 });
 }
 
 export function availableMoves(state: GameState): MoveAvailability[] {
@@ -132,22 +153,38 @@ export function opponentLastMoveDamage(state: GameState): number {
   return last ? MOVES[last]?.damage ?? 0 : 0;
 }
 
+/** 進化成下一個型態：HP 上限換成新型態、HP +30、換成該型態的招式卡 */
+export function evolvePlayer(p: PlayerState): PlayerState {
+  const nextId = POKEMON[p.pokemonId]?.evolvesTo;
+  const next = nextId ? POKEMON[nextId] : undefined;
+  if (!next) return p;
+  const moveIds = p.evoMoveIds?.[next.id] ?? next.moveIds.slice(0, 4);
+  return {
+    ...p,
+    pokemonId: next.id,
+    maxHp: next.hp,
+    hp: clampHp(p.hp + EVOLVE_HEAL, next.hp),
+    baseDice: next.dice,
+    moveIds,
+    lastMoveId: null,
+  };
+}
+
 function nameOf(p: PlayerState): string {
   return POKEMON[p.pokemonId]?.nameZh ?? p.pokemonId;
 }
 
-function describe(action: TurnAction, attacker: PlayerState, lockName: string | null): string {
+function describe(action: TurnAction, attacker: PlayerState, extra: string[]): string {
   const moveName = MOVES[action.moveId]?.nameZh ?? action.moveId;
-  if (!action.success || !action.resolution) return `${nameOf(attacker)}「${moveName}」失敗`;
   const r = action.resolution;
-  const parts = [`${nameOf(attacker)}「${moveName}」成功`];
-  if (action.face) parts.push(FACE_ZH[action.face]);
+  if (!action.success || !r) return `${nameOf(attacker)}「${moveName}」失敗`;
+  const parts = [`${nameOf(attacker)}「${moveName}」${r.failed ? '因朝向失敗' : '成功'}`];
+  if (action.faces.length > 0) parts.push(action.faces.map((f) => FACE_ZH[f]).join('、'));
   if (r.damage > 0) parts.push(`造成 ${r.damage} 傷害`);
   if (r.selfDamage > 0) parts.push(`自己受到 ${r.selfDamage}`);
-  if (r.heal > 0) parts.push(`回復 ${r.heal}`);
-  if (r.shield > 0) parts.push(`減傷 ${r.shield}`);
-  if (lockName) parts.push(`封住「${lockName}」`);
-  return parts.join('・');
+  if (r.heal > 0) parts.push('回復 HP');
+  if (r.shield > 0) parts.push('減傷');
+  return [...parts, ...extra].join('・');
 }
 
 export function applyTurn(state: GameState, action: TurnAction): GameState {
@@ -156,28 +193,38 @@ export function applyTurn(state: GameState, action: TurnAction): GameState {
   const d = other(a);
   const attacker = state.players[a];
   const defender = state.players[d];
-  const r = action.success ? action.resolution : undefined;
+  const r = action.success && action.resolution && !action.resolution.failed ? action.resolution : undefined;
   const lockId = r?.lockOppMove ? action.lockTargetId ?? null : null;
-  const lockName = lockId ? MOVES[lockId]?.nameZh ?? lockId : null;
-  const entry: LogEntry = { turn: state.turn, player: a, text: describe(action, attacker, lockName) };
+  const adjust = action.adjust ?? { selfHp: 0, oppHp: 0 };
 
-  const nextAttacker: PlayerState = {
+  const extra: string[] = [];
+  if (lockId) extra.push(`封住「${MOVES[lockId]?.nameZh ?? lockId}」`);
+  if (adjust.oppHp !== 0) extra.push(`手動調整對手 ${adjust.oppHp > 0 ? '+' : ''}${adjust.oppHp}`);
+  if (adjust.selfHp !== 0) extra.push(`手動調整自己 ${adjust.selfHp > 0 ? '+' : ''}${adjust.selfHp}`);
+
+  let nextAttacker: PlayerState = {
     ...attacker,
     lastMoveId: action.moveId,
-    hp: r ? Math.min(attacker.maxHp, Math.max(0, attacker.hp - r.selfDamage + r.heal)) : attacker.hp,
+    hp: clampHp(attacker.hp - (r?.selfDamage ?? 0) + (r?.heal ?? 0) + adjust.selfHp, attacker.maxHp),
     shield: attacker.shield + (r?.shield ?? 0),
     pendingDiceDelta: attacker.pendingDiceDelta + (r?.selfDiceDelta ?? 0),
   };
+  if (r?.evolve && action.evolved) {
+    nextAttacker = evolvePlayer(nextAttacker);
+    extra.push(`進化成${nameOf(nextAttacker)}！`);
+  }
   const nextDefender: PlayerState = {
     ...defender,
-    hp: Math.max(0, defender.hp - (r?.damage ?? 0)),
+    hp: clampHp(defender.hp - (r?.damage ?? 0) + adjust.oppHp, defender.maxHp),
     pendingDiceDelta: defender.pendingDiceDelta + (r?.oppDiceDelta ?? 0),
     pendingLockId: lockId ?? defender.pendingLockId,
   };
 
+  const entry: LogEntry = { turn: state.turn, player: a, text: describe(action, attacker, extra) };
   const updated = { ...withPlayers(state, a, nextAttacker, nextDefender), log: [...state.log, entry] };
   const winner: PlayerIndex | null = nextDefender.hp <= 0 ? a : nextAttacker.hp <= 0 ? d : null;
   if (winner !== null) return { ...updated, winner };
   if (r?.repeat) return { ...updated, repeatMoveId: action.moveId };
+  if (r?.extraTurn) return extraTurn(updated);
   return endTurn(updated);
 }

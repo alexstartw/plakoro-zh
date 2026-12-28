@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { MOVES } from '../data/moves';
 import { applyOverrides, isOverridden, resetOverride, toggleFace } from './overrides';
 
-const ironTail = MOVES['STW04-007'];
+const ironTail = MOVES['st04-01-07'];
 
 describe('face overrides', () => {
   it('returns the original move without overrides', () => {

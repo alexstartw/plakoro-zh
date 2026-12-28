@@ -20,8 +20,18 @@ export function isValidPlayerSetup(p: unknown, requireFullMoves = false): boolea
   if (!Array.isArray(moveIds) || new Set(moveIds).size !== moveIds.length) return false;
   if (moveIds.length > MOVES_PER_BATTLE || (requireFullMoves && moveIds.length !== MOVES_PER_BATTLE)) return false;
   if (!moveIds.every((id) => typeof id === 'string' && MOVES[id]?.pokemonId === pokemonId)) return false;
-  return Array.isArray(dice) && dice.length > 0
+  const diceOk = Array.isArray(dice) && dice.length > 0
     && dice.every((d) => Array.isArray(d) && d.every(Array.isArray) && validateDie(d).length === 0);
+  return diceOk && isValidEvoMoves(p.evoMoveIds);
+}
+
+/** 進化型態的招式卡：key 是寶可夢 ID，值是那隻寶可夢的招式 */
+function isValidEvoMoves(v: unknown): boolean {
+  if (v === undefined) return true;
+  if (!isObj(v)) return false;
+  return Object.entries(v).every(([pid, ids]) =>
+    pid in POKEMON && Array.isArray(ids) && ids.length <= MOVES_PER_BATTLE && new Set(ids).size === ids.length
+    && ids.every((id) => typeof id === 'string' && MOVES[id]?.pokemonId === pid));
 }
 
 export function isValidSetup(v: unknown): boolean {
@@ -35,6 +45,7 @@ export function isValidSetup(v: unknown): boolean {
 function isValidPlayerState(p: unknown): boolean {
   if (!isValidPlayerSetup(p, true) || !isObj(p)) return false;
   return isInt(p.maxHp) && p.maxHp > 0
+    && isInt(p.baseDice) && p.baseDice >= 0
     && isInt(p.hp) && p.hp >= 0 && p.hp <= p.maxHp
     && isInt(p.shield) && p.shield >= 0
     && isInt(p.pendingDiceDelta) && isInt(p.turnDiceDelta)

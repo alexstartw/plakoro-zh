@@ -80,6 +80,26 @@ try {
   check('evolution stages get their own pickers', pickers === 3, `${pickers} pickers`);
   await page.locator('.player-setup').nth(0).screenshot({ path: `${OUT}evolution-setup.png` });
 
+  // 補齊 4 張＋妙蛙花的 4 張，對手也選滿，開始對戰並進化
+  const p1 = page.locator('.player-setup').nth(0);
+  const pickers1 = p1.locator('.move-picker');
+  for (const picker of [pickers1.nth(0), pickers1.nth(2)]) {
+    const rows = picker.locator('.move-pick-row:not(.on) .pick-main');
+    while ((await picker.locator('.move-pick-row.on').count()) < 4) await rows.first().click();
+  }
+  const p2rows = page.locator('.player-setup').nth(1).locator('.move-pick-row:not(.on) .pick-main');
+  while ((await page.locator('.player-setup').nth(1).locator('.move-pick-row.on').count()) < 4) await p2rows.first().click();
+  await page.locator('.chip', { hasText: '玩家 1' }).click();
+  await page.locator('button', { hasText: '開始對戰' }).click();
+  await page.locator('.area.p1 .tile.usable', { hasText: '進化機會' }).click();
+  await page.locator('.face-btn', { hasText: '倒立' }).click();
+  await page.locator('.btn', { hasText: '擲出〔進化〕' }).click();
+  check('evolve is optional', await page.locator('.btn', { hasText: '先不進化' }).isVisible());
+  await page.locator('.sheet').screenshot({ path: `${OUT}evolve-choice.png` });
+  await page.locator('.btn', { hasText: '進化！' }).click();
+  await page.locator('button', { hasText: '確認，套用結果' }).click();
+  check('evolved into 妙蛙草 (HP 150)', (await page.locator('.area.p1').textContent())?.includes('妙蛙草'));
+
   check('no console errors', errors.length === 0, errors.join(' | '));
 } finally {
   await browser.close();

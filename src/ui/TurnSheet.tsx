@@ -12,8 +12,8 @@ import type { DieFace, Face, Move } from '../domain/types';
 import { MoveCard } from './MoveCard';
 import { DieFaceView, FaceGlyph } from './Pips';
 
-/** 進化骰擲出〔進化〕的機率（實際面數未確認，暫定 1/2） */
-export const EVOLVE_CHANCE = 0.5;
+/** 進化骰擲出〔進化〕的機率：6 面中 4 面 */
+export const EVOLVE_CHANCE = 2 / 3;
 
 interface Props {
   state: GameState;
@@ -49,7 +49,10 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
 
   const [success, setSuccess] = useState<boolean | null>(noCost && !isSim ? true : null);
   const [faces, setFaces] = useState<Face[]>([]);
+  /** 簡易模式：進化骰有沒有擲出〔進化〕 */
   const [evolved, setEvolved] = useState<boolean | null>(null);
+  /** 擲出〔進化〕時，玩家要不要進化 */
+  const [wantEvolve, setWantEvolve] = useState(true);
   const [roll, setRoll] = useState<SimRoll | null>(null);
   const [manualParams, setManualParams] = useState<ResolveParams>({});
   const [lockTarget, setLockTarget] = useState<string | null>(null);
@@ -85,7 +88,8 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
     setFaces(rolledFaces);
   };
 
-  const evolvedValue = roll ? roll.evolved : evolved;
+  const evolveRolled = roll ? roll.evolved : evolved;
+  const evolvedValue = evolveRolled === null ? null : evolveRolled && wantEvolve;
   const active = resolution !== null && !resolution.failed;
   const needsLock = active && resolution.lockOppMove;
   const canConfirm = success === false || (
@@ -132,6 +136,8 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
             success={success}
             onRoll={doRoll}
             canEvolve={canEvolve}
+            wantEvolve={wantEvolve}
+            onWantEvolve={setWantEvolve}
             showOpp={active && paramsUsed(move, resolution.triggered).some((p) => p.key === 'psychoCount')}
           />
         ) : (
@@ -143,6 +149,8 @@ export function TurnSheet({ state, moveId, overrides, onConfirm, onClose }: Prop
             faces={faces}
             canEvolve={canEvolve}
             evolved={evolved}
+            wantEvolve={wantEvolve}
+            onWantEvolve={setWantEvolve}
             onSuccess={(v) => { setSuccess(v); setFaces([]); setLockTarget(null); setAdjust(NO_ADJUST); }}
             onFace={(i, f) => { setFaces((prev) => [...prev.slice(0, i), f]); setLockTarget(null); setAdjust(NO_ADJUST); }}
             onEvolved={setEvolved}
@@ -204,12 +212,14 @@ interface ManualProps {
   faces: readonly Face[];
   canEvolve: boolean;
   evolved: boolean | null;
+  wantEvolve: boolean;
+  onWantEvolve: (v: boolean) => void;
   onSuccess: (v: boolean) => void;
   onFace: (index: number, f: Face) => void;
   onEvolved: (v: boolean) => void;
 }
 
-function ManualStep({ move, noCost, rollCount, success, faces, canEvolve, evolved, onSuccess, onFace, onEvolved }: ManualProps) {
+function ManualStep({ move, noCost, rollCount, success, faces, canEvolve, evolved, wantEvolve, onWantEvolve, onSuccess, onFace, onEvolved }: ManualProps) {
   const pickers = success ? Math.min(rollCount, faces.length + 1) : 0;
   return (
     <div className="step">
@@ -243,9 +253,10 @@ function ManualStep({ move, noCost, rollCount, success, faces, canEvolve, evolve
         <div className="step">
           <p className="step-title">進化骰擲出〔進化〕了嗎？</p>
           <div className="btn-row">
-            <button className={`btn ok ${evolved ? 'on' : ''}`} onClick={() => onEvolved(true)}>進化！</button>
+            <button className={`btn ok ${evolved ? 'on' : ''}`} onClick={() => onEvolved(true)}>擲出〔進化〕</button>
             <button className={`btn ng ${evolved === false ? 'on' : ''}`} onClick={() => onEvolved(false)}>沒有</button>
           </div>
+          {evolved && <EvolveChoice want={wantEvolve} onChange={onWantEvolve} />}
         </div>
       )}
     </div>
@@ -258,9 +269,24 @@ interface SimProps {
   onRoll: () => void;
   showOpp: boolean;
   canEvolve: boolean;
+  wantEvolve: boolean;
+  onWantEvolve: (v: boolean) => void;
 }
 
-function SimStep({ roll, success, onRoll, showOpp, canEvolve }: SimProps) {
+/** 擲出〔進化〕後，玩家可以選擇要不要進化 */
+function EvolveChoice({ want, onChange }: { want: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <div className="evolve-choice">
+      <p className="step-title">要進化嗎？</p>
+      <div className="btn-row">
+        <button className={`btn ok ${want ? 'on' : ''}`} onClick={() => onChange(true)}>進化！</button>
+        <button className={`btn ng ${want ? '' : 'on'}`} onClick={() => onChange(false)}>先不進化</button>
+      </div>
+    </div>
+  );
+}
+
+function SimStep({ roll, success, onRoll, showOpp, canEvolve, wantEvolve, onWantEvolve }: SimProps) {
   if (!roll) return <button className="btn roll big" onClick={onRoll}>🎲 擲骰！</button>;
   return (
     <div className="step roll-result">
@@ -282,6 +308,7 @@ function SimStep({ roll, success, onRoll, showOpp, canEvolve }: SimProps) {
           <span className={`face-chip big ${roll.evolved ? 'on' : ''}`}>{roll.evolved ? '〔進化〕' : '沒有進化'}</span>
         </div>
       )}
+      {canEvolve && roll.evolved && success && <EvolveChoice want={wantEvolve} onChange={onWantEvolve} />}
       {showOpp && (
         <div className="rolled">
           <span className="label">對手擲</span>

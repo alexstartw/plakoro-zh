@@ -417,3 +417,4 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 .manual-notes .stepper { display: flex; align-items: center; gap: .4rem; margin-top: .3rem; }
 .manual-notes .stepper small { min-width: 4.5em; font-weight: 700; }
 .evolve-note { margin: .4rem 0 0; font-weight: 800; }
+.evolve-choice { margin-top: .5rem; }

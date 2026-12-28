@@ -1,14 +1,16 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import { POKEMON } from '../data/pokemon';
 import { ENERGY_COLOR } from '../domain/labels';
+import { koroImage } from './assets';
 import { photoToDataUrl } from './image';
 
 /** 角色骰照片；沒有照片時顯示屬性色的文字頭像 */
 export function KoroAvatar({ pokemonId, photo, size = 56 }: { pokemonId: string; photo?: string; size?: number }) {
   const p = POKEMON[pokemonId];
   const style = { '--type': ENERGY_COLOR[p.type], width: size, height: size } as CSSProperties;
-  return photo
-    ? <img className="avatar" src={photo} alt={`${p.nameZh} 角色骰`} style={style} />
+  const src = photo ?? koroImage(pokemonId);
+  return src
+    ? <img className="avatar" src={src} alt={`${p.nameZh} 角色骰`} style={style} />
     : <span className="avatar placeholder" style={{ ...style, fontSize: size * 0.42 }} aria-hidden>{p.nameZh.slice(0, 1)}</span>;
 }
 

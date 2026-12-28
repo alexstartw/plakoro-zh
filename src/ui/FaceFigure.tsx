@@ -1,4 +1,5 @@
 import type { Face } from '../domain/types';
+import { faceImage } from './assets';
 
 /*
  * 角色骰朝向圖示：依照實體卡上的圖示風格以 SVG 重繪
@@ -48,6 +49,8 @@ const POSE: Readonly<Record<Face, { side: boolean; transform: string }>> = {
 };
 
 export function FaceFigure({ face, size = 22 }: { face: Face; size?: number }) {
+  const img = faceImage(face);
+  if (img) return <img className="face-figure" src={img} width={size} height={size} alt="" aria-hidden />;
   const pose = POSE[face];
   return (
     <svg className="face-figure" width={size} height={size} viewBox="0 0 48 48" aria-hidden>

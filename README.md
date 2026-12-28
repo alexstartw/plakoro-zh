@@ -23,19 +23,31 @@ npm run build      # 產出 dist/，可放到任何靜態網站
 - 不能使用自己上一回合用過的招式
 - 弱點 +20、減傷、回復、反作用傷害
 - 「下回合能量骰 ±N」「封住對手招式」「再使用一次」等持續效果
+- 「擲 N 次角色骰」「每次成功 +N」「朝向不對招式失敗」「不受招式傷害」「HP 全回復」
+- 進化：選了「進化機會！」的話，設定時要再替進化後的型態各選 4 張招式卡；進化時換成新型態、HP 上限提高、HP +30、能量骰變 4／5 顆；角色骰站立時自己再進行一個回合
+- 少數 App 判斷不了的效果（例如「再擲一次角色骰，直到失敗」）會顯示「請手動處理」，並可以手動 ±10 調整 HP
 - 上下對坐模式（上半部轉 180°）、復原上一步、對戰紀錄
 
-### 自訂圖片
-把圖片放進下面的資料夾，App 會自動使用；沒有檔案時改用內建圖示：
-- `src/assets/faces/{up,down,front,back,left,right}.png`：角色骰朝向圖示（站立、倒立、仰躺、趴下、左側躺、右側躺）
-- `src/assets/koro/<寶可夢ID>.png`：角色骰圖片，例如 `ST04.png` 是皮卡丘（ID 見 `src/data/pokemon.ts`）
+> **假設**：進化骰的面數比例目前查不到，模擬擲骰暫定 1/2 機率擲出〔進化〕（`src/ui/TurnSheet.tsx` 的 `EVOLVE_CHANCE`）。
+
+### 圖片
+- `src/assets/koro/<寶可夢ID>.jpg`：29 隻角色骰圖片，取自 pla-koro.com 圖鑑，例如 `pikachu.jpg`（ID 見 `src/data/plakoro.json`）
+- `src/assets/faces/{up,down,front,back}.png`：角色骰朝向圖示；左右側躺沒有圖時用內建 SVG
 
 也可以在設定畫面直接上傳角色骰照片，上傳的照片優先使用。
 
 ### 資料和實體卡不同時
 在設定畫面點「看卡」→「修正朝向」，可以改每個效果的觸發朝向，會存在本機。
 
-目前收錄入門組 01–06（妙蛙種子、小火龍、傑尼龜、皮卡丘、伊布、夢幻）。新增寶可夢請編輯 `src/data/moves.ts` 和 `src/data/pokemon.ts`。
+### 更新卡片資料
+所有寶可夢和招式卡都來自 [pla-koro.com](https://pla-koro.com/)（中文為該站翻譯）。有新商品時執行：
+
+```bash
+node scripts/import-plakoro.mjs            # 重新產生 src/data/plakoro.json
+node scripts/import-plakoro.mjs --images   # 同時下載角色骰圖片（需要 Google Chrome）
+```
+
+效果文字由 `src/data/effects.ts` 轉成 App 能計算的效果，轉不了的會變成「手動處理」。
 
 ---
 
@@ -117,7 +129,7 @@ npm run build      # 產出 dist/，可放到任何靜態網站
 - **探險盒 02**：甲賀忍蛙、小鍛匠、勾魂眼、波士可多拉、烈空坐、吉利蛋
 - **進化組 01–03**：妙蛙草／妙蛙花、火恐龍／噴火龍、卡咪龜／水箭龜
 
-每個入門組有 7 張招式卡（對戰時選 4 張），探險盒每隻 5 張 × 2 種姿勢。
+每個入門組有 7 張招式卡（對戰時選 4 張），探險盒每隻 5 張 × 2 種姿勢。另收錄宣傳招式卡。設定畫面會依取得途徑（入門組／探險盒／宣傳卡）分組列出。
 
 ### 招式卡資料結構
 ```
@@ -139,6 +151,7 @@ source        スタートセット ピカチュウ 04
 
 ## 7. 資料來源
 
+- [pla-koro.com](https://pla-koro.com/)：**本 App 使用的資料和角色骰圖片來源**（招式、圖鑑、中文翻譯）
 - [プロバナビ 規則解說](https://probanavi.com/rules)：最完整的規則圖解
 - [プロバナビ 招式一覽](https://probanavi.com/waza)：29 隻、243 個招式，含朝向效果
 - [プロバナビ 資料提供](https://probanavi.com/data)：JSON，**需要申請**，有使用條款（須標示 credit、不可分享 key）

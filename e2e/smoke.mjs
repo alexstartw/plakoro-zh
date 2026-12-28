@@ -28,9 +28,15 @@ try {
   await page.reload();
   check('disclaimer visible', await page.locator('.disclaimer').isVisible());
 
+  const tiles = await page.locator('.player-setup').nth(0).locator('.poke-strip .poke-tile').count();
+  check('all starter pokemon listed', tiles >= 14, `${tiles} tiles`);
+  const brokenImgs = await page.locator('.poke-strip img').evaluateAll((imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).length);
+  check('character images load', brokenImgs === 0, `${brokenImgs} broken`);
+
   // 上傳 P1 角色骰照片
+  await page.locator('.player-setup').nth(0).locator('.photo-details summary').click();
   await page.locator('.player-setup').nth(0).locator('input[type=file]').setInputFiles({ name: 'koro.png', mimeType: 'image/png', buffer: PNG });
-  await page.locator('.player-setup').nth(0).locator('img.avatar').first().waitFor();
+  await page.waitForFunction(() => (localStorage.getItem('plakoro.photos.v1') ?? '{}').length > 2);
   check('photo uploaded', await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('plakoro.photos.v1') ?? '{}')).length) === 1);
   await page.screenshot({ path: `${OUT}setup.png` });
 
@@ -50,7 +56,7 @@ try {
   await page.locator('.face-btn', { hasText: '站立' }).click();
   await page.locator('.face-grid').screenshot({ path: `${OUT}faces.png` });
   await page.locator('button', { hasText: '確認，套用結果' }).click();
-  check('damage applied (啃咬 站立 = 40)', (await page.locator('.area.p2 .hp-num').textContent()) === '80');
+  check('damage applied (咬 站立 = 40)', (await page.locator('.area.p2 .hp-num').textContent()) === '80');
   check('second turn rolls 3 dice', (await page.locator('.turn-dice').textContent())?.includes('×3'));
 
   await page.locator('.area.p2 .tile.usable').first().click();
@@ -66,6 +72,13 @@ try {
   await page.evaluate(() => localStorage.setItem('plakoro.game.v1', '[{"players":[1,2],"turn":"x"}]'));
   await page.reload();
   check('corrupt save falls back to setup', await page.locator('.setup').isVisible());
+
+  // 進化流程：妙蛙種子選「進化機會！」需要再選妙蛙草、妙蛙花的招式卡
+  await page.locator('.player-setup').nth(0).locator('.poke-tile', { hasText: '妙蛙種子' }).click();
+  await page.locator('.player-setup').nth(0).locator('.pick-main', { hasText: '進化機會' }).click();
+  const pickers = await page.locator('.player-setup').nth(0).locator('.move-picker').count();
+  check('evolution stages get their own pickers', pickers === 3, `${pickers} pickers`);
+  await page.locator('.player-setup').nth(0).screenshot({ path: `${OUT}evolution-setup.png` });
 
   check('no console errors', errors.length === 0, errors.join(' | '));
 } finally {

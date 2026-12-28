@@ -75,9 +75,11 @@ try {
 
   // 進化流程：妙蛙種子選「進化機會！」需要再選妙蛙草、妙蛙花的招式卡
   await page.locator('.player-setup').nth(0).locator('.poke-tile', { hasText: '妙蛙種子' }).click();
-  await page.locator('.player-setup').nth(0).locator('.pick-main', { hasText: '進化機會' }).click();
+  const shown = await page.locator('.player-setup').nth(0).locator('.move-picker').count();
+  check('evolution pickers visible before choosing 進化機會', shown === 3, `${shown} pickers`);
+  await page.locator('.player-setup').nth(0).locator('.move-picker').first().locator('.pick-main', { hasText: '進化機會' }).click();
   const pickers = await page.locator('.player-setup').nth(0).locator('.move-picker').count();
-  check('evolution stages get their own pickers', pickers === 3, `${pickers} pickers`);
+  check('evolution stages get their own pickers', pickers === 3 && (await page.locator('.player-setup').nth(0).locator('.muted-picker').count()) === 0, `${pickers} pickers`);
   await page.locator('.player-setup').nth(0).screenshot({ path: `${OUT}evolution-setup.png` });
 
   // 補齊 4 張＋妙蛙花的 4 張，對手也選滿，開始對戰並進化

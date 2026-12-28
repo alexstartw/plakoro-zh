@@ -14,15 +14,24 @@ import { CostRow } from './Pips';
 const hasEvolveMove = (ids: readonly string[]) =>
   ids.some((id) => MOVES[id]?.effects.some((e) => e.kind === 'evolve'));
 
-/** 選了「進化機會」時，需要替每個進化型態選好招式卡 */
-export function needsEvolutionPicks(p: PlayerSetup): boolean {
-  return hasEvolveMove(p.moveIds) && evolutionLine(p.pokemonId).length > 0;
+/**
+ * 對戰中會用到的進化型態：前一階的招式卡有「進化機會！」，下一階才會用到。
+ * 例：妙蛙種子選了進化機會 → 需要妙蛙草；妙蛙草也選了 → 需要妙蛙花。
+ */
+export function requiredStages(p: PlayerSetup): string[] {
+  const needed: string[] = [];
+  let picks = p.moveIds;
+  for (const stage of evolutionLine(p.pokemonId)) {
+    if (!hasEvolveMove(picks)) break;
+    needed.push(stage.id);
+    picks = p.evoMoveIds?.[stage.id] ?? [];
+  }
+  return needed;
 }
 
 export function isPlayerReady(p: PlayerSetup): boolean {
   if (p.moveIds.length !== MOVES_PER_BATTLE) return false;
-  if (!needsEvolutionPicks(p)) return true;
-  return evolutionLine(p.pokemonId).every((stage) => (p.evoMoveIds?.[stage.id]?.length ?? 0) === MOVES_PER_BATTLE);
+  return requiredStages(p).every((id) => (p.evoMoveIds?.[id]?.length ?? 0) === MOVES_PER_BATTLE);
 }
 
 /** 招式卡剛好 4 張的進化型態自動全選 */
@@ -52,6 +61,7 @@ interface PanelProps {
 export function PlayerSetupPanel({ index, player, mode, overrides, onChange, onOverrides, photos, onPhoto }: PanelProps) {
   const pokemon = POKEMON[player.pokemonId];
   const line = evolutionLine(player.pokemonId);
+  const required = requiredStages(player);
 
   const setEvoMoves = (stageId: string, ids: string[]) =>
     onChange({ ...player, evoMoveIds: { ...player.evoMoveIds, [stageId]: ids } });
@@ -106,10 +116,18 @@ export function PlayerSetupPanel({ index, player, mode, overrides, onChange, onO
         onChange={(ids) => onChange({ ...player, moveIds: ids })}
       />
 
-      {needsEvolutionPicks(player) && line.map((stage) => (
+      {line.length > 0 && (
+        <p className="evo-hint">
+          {required.length > 0
+            ? '進化後會換成下面選的招式卡。'
+            : '這隻可以進化：在上面選「進化機會！」，進化後就會換成下面選的招式卡。'}
+        </p>
+      )}
+      {line.map((stage, i) => (
         <MovePicker
           key={stage.id}
-          title={`進化後：${stage.nameZh}（HP ${stage.hp}・能量骰 ${stage.dice} 顆）`}
+          muted={!required.includes(stage.id)}
+          title={`${i === 0 ? '1 階' : '2 階'}進化：${stage.nameZh}（HP ${stage.hp}・能量骰 ${stage.dice} 顆）`}
           candidates={stage.moveIds}
           selected={player.evoMoveIds?.[stage.id] ?? []}
           overrides={overrides}
@@ -130,6 +148,8 @@ export function PlayerSetupPanel({ index, player, mode, overrides, onChange, onO
 
 interface PickerProps {
   title: string;
+  /** 目前不會用到（前一階沒選進化機會） */
+  muted?: boolean;
   candidates: readonly string[];
   selected: readonly string[];
   overrides: FaceOverrides;
@@ -138,7 +158,7 @@ interface PickerProps {
 }
 
 /** 依取得途徑分組的招式卡清單，最多選 4 張 */
-function MovePicker({ title, candidates, selected, overrides, onOverrides, onChange }: PickerProps) {
+function MovePicker({ title, muted = false, candidates, selected, overrides, onOverrides, onChange }: PickerProps) {
   const [preview, setPreview] = useState<string | null>(null);
   const groups = new Map<string, string[]>();
   for (const id of candidates) {
@@ -153,9 +173,9 @@ function MovePicker({ title, candidates, selected, overrides, onOverrides, onCha
   };
 
   return (
-    <div className="move-picker">
+    <div className={`move-picker ${muted ? 'muted-picker' : ''}`}>
       <h3 className="pick-title">
-        {title} <span className="count">{selected.length} / {MOVES_PER_BATTLE}</span>
+        {title} <span className="count">{muted ? '用不到' : `${selected.length} / ${MOVES_PER_BATTLE}`}</span>
       </h3>
       {[...groups.entries()].map(([group, ids]) => (
         <div key={group} className="move-group">

@@ -100,6 +100,21 @@ try {
   await page.locator('button', { hasText: '確認，套用結果' }).click();
   check('evolved into 妙蛙草 (HP 150)', (await page.locator('.area.p1').textContent())?.includes('妙蛙草'));
 
+  // 第二階進化：對手失敗一回合後，妙蛙草再用「進化機會！」
+  await page.locator('.area.p2 .tile.usable').first().click();
+  await page.locator('.sheet .btn.ng').click();
+  await page.locator('button', { hasText: '確認失敗' }).click();
+  await page.locator('.area.p1').screenshot({ path: `${OUT}stage1.png` });
+  const evoTile = page.locator('.area.p1 .tile.usable', { hasText: '進化機會' });
+  check('stage 1 has evolution move', (await evoTile.count()) === 1);
+  if (await evoTile.count()) {
+    await evoTile.click();
+    await page.locator('.face-btn', { hasText: '倒立' }).click();
+    await page.locator('.btn', { hasText: '擲出〔進化〕' }).click();
+    await page.locator('button', { hasText: '確認，套用結果' }).click();
+    check('evolved into 妙蛙花', (await page.locator('.area.p1').textContent())?.includes('妙蛙花'));
+  }
+
   check('no console errors', errors.length === 0, errors.join(' | '));
 } finally {
   await browser.close();

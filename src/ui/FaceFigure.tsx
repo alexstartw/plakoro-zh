@@ -1,60 +1,70 @@
 import type { Face } from '../domain/types';
 
 /*
- * 原創的角色骰朝向示意圖（不使用官方圖片）。
- * 站立／倒立／左右側躺：正面視角；仰躺／趴下：側面視角。
+ * 角色骰朝向圖示：依照實體卡上的圖示風格以 SVG 重繪
+ * （深藍圓角外框 + 內框角標 + 地面線 + 黑色剪影）。
  */
 
-const INK = '#2b2a33';
-const BODY = '#ffcf3f';
+const NAVY = '#1f2a4a';
+const BLACK = '#111';
+const CX = 24;
+const CY = 23;
 
-/** 正面：耳朵、雙眼、嘴、雙腳 */
-function FrontBody() {
+/** 正面剪影：圓頭＋肩膀，白色雙眼與笑臉 */
+function Front() {
   return (
     <g>
-      <path d="M12 11 L14 4 L18 10 Z M28 11 L26 4 L22 10 Z" fill={BODY} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-      <rect x="9" y="9" width="22" height="20" rx="6" fill={BODY} stroke={INK} strokeWidth="2.4" />
-      <circle cx="16" cy="17" r="2" fill={INK} />
-      <circle cx="24" cy="17" r="2" fill={INK} />
-      <path d="M17 22 Q20 25 23 22" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
-      <rect x="12" y="28" width="6" height="4" rx="1.5" fill={INK} />
-      <rect x="22" y="28" width="6" height="4" rx="1.5" fill={INK} />
+      <path
+        d="M14 34 V28 Q14 24 18.5 23.5 A7.5 7.5 0 1 1 29.5 23.5 Q34 24 34 28 V34 Z"
+        fill={BLACK}
+      />
+      <circle cx="21" cy="17.5" r="1.7" fill="#fff" />
+      <circle cx="27" cy="17.5" r="1.7" fill="#fff" />
+      <path d="M20.5 21 Q24 24.5 27.5 21" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
     </g>
   );
 }
 
-/** 側面（朝右）：耳朵、單眼、尾巴、腳；肚子在右側 */
-function SideBody() {
+/** 側面剪影：身體在左、頭在右上，白色單眼 */
+function Side() {
   return (
     <g>
-      <path d="M22 10 L25 3 L28 10 Z" fill={BODY} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M9 18 Q3 16 4 10" fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
-      <rect x="9" y="9" width="22" height="20" rx="6" fill={BODY} stroke={INK} strokeWidth="2.4" />
-      <rect x="27" y="14" width="4" height="10" rx="2" fill="#fff3c2" />
-      <circle cx="26" cy="16" r="2" fill={INK} />
-      <rect x="18" y="28" width="7" height="4" rx="1.5" fill={INK} />
+      <path
+        d="M13 34 V19 Q13 15 17 15 H24 Q26 13 29.5 13 Q35.5 13 35.5 18.5 Q35.5 24 30 24 Q27.5 24 27 26 V34 Z"
+        fill={BLACK}
+      />
+      <circle cx="31" cy="17.5" r="1.7" fill="#fff" />
     </g>
   );
 }
 
-/** dy：讓轉向後的身體貼齊地面線 */
-const POSE: Readonly<Record<Face, { side: boolean; rotate: number; dy: number }>> = {
-  up: { side: false, rotate: 0, dy: 4 },
-  down: { side: false, rotate: 180, dy: 1 },
-  left: { side: false, rotate: -90, dy: 5 },
-  right: { side: false, rotate: 90, dy: 5 },
-  front: { side: true, rotate: -90, dy: 5 },
-  back: { side: true, rotate: 90, dy: 5 },
+const POSE: Readonly<Record<Face, { side: boolean; transform: string }>> = {
+  up: { side: false, transform: '' },
+  down: { side: false, transform: `rotate(180 ${CX} ${CY})` },
+  left: { side: false, transform: `rotate(-90 ${CX} ${CY})` },
+  right: { side: false, transform: `rotate(90 ${CX} ${CY})` },
+  front: { side: true, transform: '' },
+  back: { side: true, transform: `translate(0 ${CY * 2}) scale(1 -1)` },
 };
 
-export function FaceFigure({ face, size = 20 }: { face: Face; size?: number }) {
+export function FaceFigure({ face, size = 22 }: { face: Face; size?: number }) {
   const pose = POSE[face];
   return (
-    <svg className="face-figure" width={size} height={size} viewBox="0 0 40 42" aria-hidden>
-      <g transform={`translate(0 ${pose.dy}) rotate(${pose.rotate} 20 20)`}>
-        {pose.side ? <SideBody /> : <FrontBody />}
+    <svg className="face-figure" width={size} height={size} viewBox="0 0 48 48" aria-hidden>
+      <rect x="2.5" y="2.5" width="43" height="43" rx="11" fill="#fff" stroke={NAVY} strokeWidth="4" />
+      <rect x="9.5" y="9.5" width="29" height="29" rx="1.5" fill="none" stroke={BLACK} strokeWidth="1.2" />
+      <path
+        d="M9 14 V9 H14 M34 9 H39 V14 M39 34 V39 H34 M14 39 H9 V34"
+        fill="none" stroke={BLACK} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
+      />
+      <clipPath id={`clip-${face}`}>
+        <rect x="11" y="11" width="26" height="23.5" />
+      </clipPath>
+      <g clipPath={`url(#clip-${face})`}>
+        <g transform={pose.transform}>{pose.side ? <Side /> : <Front />}</g>
       </g>
-      <line x1="4" y1="40" x2="36" y2="40" stroke={INK} strokeWidth="2" strokeLinecap="round" opacity=".45" />
+      <line x1="12" y1="35" x2="36" y2="35" stroke={BLACK} strokeWidth="1.8" />
+      <line x1="12" y1="37" x2="36" y2="37" stroke="#9aa0ad" strokeWidth="1" />
     </svg>
   );
 }

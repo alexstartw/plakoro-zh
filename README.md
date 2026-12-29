@@ -2,6 +2,8 @@
 
 實體卡只有日文，這個網頁 App 提供中文招式卡，並依照規則輔助對戰。
 
+**線上版：https://alexstartw.github.io/plakoro-zh/**（推送到 `main` 會自動部署到 GitHub Pages）
+
 ## 使用方式
 
 ```bash

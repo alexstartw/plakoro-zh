@@ -1,0 +1,8789 @@
+{
+ "source": "https://pla-koro.com（PLAKORO 非官方資料站）",
+ "importedAt": "2026-12-28",
+ "pokemon": [
+  {
+   "id": "bulbasaur",
+   "nameZh": "妙蛙種子",
+   "nameJa": "フシギダネ",
+   "nameEn": "Bulbasaur",
+   "type": "草",
+   "hp": 120,
+   "weakness": "炎",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": "妙蛙草"
+  },
+  {
+   "id": "charmander",
+   "nameZh": "小火龍",
+   "nameJa": "ヒトカゲ",
+   "nameEn": "Charmander",
+   "type": "炎",
+   "hp": 120,
+   "weakness": "水",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": "火恐龍"
+  },
+  {
+   "id": "squirtle",
+   "nameZh": "傑尼龜",
+   "nameJa": "ゼニガメ",
+   "nameEn": "Squirtle",
+   "type": "水",
+   "hp": 120,
+   "weakness": "雷",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": "卡咪龜"
+  },
+  {
+   "id": "pikachu",
+   "nameZh": "皮卡丘",
+   "nameJa": "ピカチュウ",
+   "nameEn": "Pikachu",
+   "type": "雷",
+   "hp": 120,
+   "weakness": "闘",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "eevee",
+   "nameZh": "伊布",
+   "nameJa": "イーブイ",
+   "nameEn": "Eevee",
+   "type": "無",
+   "hp": 120,
+   "weakness": "闘",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "mew",
+   "nameZh": "夢幻",
+   "nameJa": "ミュウ",
+   "nameEn": "Mew",
+   "type": "超",
+   "hp": 120,
+   "weakness": "悪",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "grimer",
+   "nameZh": "臭泥",
+   "nameJa": "ベトベター",
+   "nameEn": "Grimer",
+   "type": "悪",
+   "hp": 120,
+   "weakness": "闘",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "onix",
+   "nameZh": "大岩蛇",
+   "nameJa": "イワーク",
+   "nameEn": "Onix",
+   "type": "闘",
+   "hp": 120,
+   "weakness": "草",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "pinsir",
+   "nameZh": "凱羅斯",
+   "nameJa": "カイロス",
+   "nameEn": "Pinsir",
+   "type": "草",
+   "hp": 120,
+   "weakness": "空",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "articuno",
+   "nameZh": "急凍鳥",
+   "nameJa": "フリーザー",
+   "nameEn": "Articuno",
+   "type": "水",
+   "hp": 120,
+   "weakness": "鋼",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "zapdos",
+   "nameZh": "閃電鳥",
+   "nameJa": "サンダー",
+   "nameEn": "Zapdos",
+   "type": "雷",
+   "hp": 120,
+   "weakness": "闘",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "moltres",
+   "nameZh": "火焰鳥",
+   "nameJa": "ファイヤー",
+   "nameEn": "Moltres",
+   "type": "炎",
+   "hp": 120,
+   "weakness": "水",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "gengar",
+   "nameZh": "耿鬼",
+   "nameJa": "ゲンガー",
+   "nameEn": "Gengar",
+   "type": "悪",
+   "hp": 120,
+   "weakness": "超",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "metagross",
+   "nameZh": "巨金怪",
+   "nameJa": "メタグロス",
+   "nameEn": "Metagross",
+   "type": "鋼",
+   "hp": 120,
+   "weakness": "炎",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "lucario",
+   "nameZh": "路卡利歐",
+   "nameJa": "ルカリオ",
+   "nameEn": "Lucario",
+   "type": "闘",
+   "hp": 120,
+   "weakness": "炎",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "altaria",
+   "nameZh": "七夕青鳥",
+   "nameJa": "チルタリス",
+   "nameEn": "Altaria",
+   "type": "空",
+   "hp": 120,
+   "weakness": "水",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "dragonite",
+   "nameZh": "快龍",
+   "nameJa": "カイリュー",
+   "nameEn": "Dragonite",
+   "type": "竜",
+   "hp": 120,
+   "weakness": "竜",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "greninja",
+   "nameZh": "甲賀忍蛙",
+   "nameJa": "ゲッコウガ",
+   "nameEn": "Greninja",
+   "type": "水",
+   "hp": 120,
+   "weakness": "草",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "tinkatink",
+   "nameZh": "小鍛匠",
+   "nameJa": "カヌチャン",
+   "nameEn": "Tinkatink",
+   "type": "超",
+   "hp": 120,
+   "weakness": "炎",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "sableye",
+   "nameZh": "勾魂眼",
+   "nameJa": "ヤミラミ",
+   "nameEn": "Sableye",
+   "type": "悪",
+   "hp": 120,
+   "weakness": "超",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "aggron",
+   "nameZh": "波士可多拉",
+   "nameJa": "ボスゴドラ",
+   "nameEn": "Aggron",
+   "type": "鋼",
+   "hp": 120,
+   "weakness": "闘",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "rayquaza",
+   "nameZh": "烈空坐",
+   "nameJa": "レックウザ",
+   "nameEn": "Rayquaza",
+   "type": "竜",
+   "hp": 120,
+   "weakness": "竜",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "chansey",
+   "nameZh": "吉利蛋",
+   "nameJa": "ラッキー",
+   "nameEn": "Chansey",
+   "type": "無",
+   "hp": 120,
+   "weakness": "闘",
+   "dice": 3,
+   "evolvesFrom": null,
+   "evolvesTo": null
+  },
+  {
+   "id": "ivysaur",
+   "nameZh": "妙蛙草",
+   "nameJa": "フシギソウ",
+   "nameEn": "Ivysaur",
+   "type": "草",
+   "hp": 150,
+   "weakness": "炎",
+   "dice": 4,
+   "evolvesFrom": "妙蛙種子",
+   "evolvesTo": "妙蛙花"
+  },
+  {
+   "id": "venusaur",
+   "nameZh": "妙蛙花",
+   "nameJa": "フシギバナ",
+   "nameEn": "Venusaur",
+   "type": "草",
+   "hp": 180,
+   "weakness": "炎",
+   "dice": 5,
+   "evolvesFrom": "妙蛙草",
+   "evolvesTo": null
+  },
+  {
+   "id": "charmeleon",
+   "nameZh": "火恐龍",
+   "nameJa": "リザード",
+   "nameEn": "Charmeleon",
+   "type": "炎",
+   "hp": 150,
+   "weakness": "水",
+   "dice": 4,
+   "evolvesFrom": "小火龍",
+   "evolvesTo": "噴火龍"
+  },
+  {
+   "id": "charizard",
+   "nameZh": "噴火龍",
+   "nameJa": "リザードン",
+   "nameEn": "Charizard",
+   "type": "炎",
+   "hp": 180,
+   "weakness": "水",
+   "dice": 5,
+   "evolvesFrom": "火恐龍",
+   "evolvesTo": null
+  },
+  {
+   "id": "wartortle",
+   "nameZh": "卡咪龜",
+   "nameJa": "カメール",
+   "nameEn": "Wartortle",
+   "type": "水",
+   "hp": 150,
+   "weakness": "雷",
+   "dice": 4,
+   "evolvesFrom": "傑尼龜",
+   "evolvesTo": "水箭龜"
+  },
+  {
+   "id": "blastoise",
+   "nameZh": "水箭龜",
+   "nameJa": "カメックス",
+   "nameEn": "Blastoise",
+   "type": "水",
+   "hp": 180,
+   "weakness": "雷",
+   "dice": 5,
+   "evolvesFrom": "卡咪龜",
+   "evolvesTo": null
+  }
+ ],
+ "moves": [
+  {
+   "id": "eb01-01-01",
+   "nameZh": "毒瓦斯",
+   "nameJa": "どくガス",
+   "original": false,
+   "pokemon": [
+    "臭泥"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手能量骰子減少 1 個。",
+     "textZh": "對手下一回合，對手能量骰子減少 1 個。",
+     "textJa": "次の相手の番、相手のエネコロを1個少なくする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組",
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-01-02",
+   "nameZh": "污泥投擲",
+   "nameJa": "ベトベトなげ",
+   "original": true,
+   "pokemon": [
+    "臭泥"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-01-03",
+   "nameZh": "劇毒治癒",
+   "nameJa": "どくどくヒール",
+   "original": true,
+   "pokemon": [
+    "臭泥"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "自己上一回合「毒瓦斯」嘅能量骰子成功嘅話，自己回復 30 HP。",
+     "textZh": "自己上一回合「毒瓦斯」的能量骰子檢定成功的話，自己回復 30 HP。",
+     "textJa": "前の自分の番、「どくガス」のエネコロが成功していたなら、このポケモンのHPを30回復する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-01-04",
+   "nameZh": "污泥包圍",
+   "nameJa": "ヘドロでかこむ",
+   "original": true,
+   "pokemon": [
+    "臭泥"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "選對手一個招式，對手下一回合唔可以用嗰個招式。",
+     "textZh": "選擇對手一個招式，對手下一回合不能使用該招式。",
+     "textJa": "相手のワザを1つ選ぶ。次の相手の番、そのワザは使えない。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-01-05",
+   "nameZh": "毒液拳",
+   "nameJa": "ベノムパンチ",
+   "original": true,
+   "pokemon": [
+    "臭泥"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-01-07",
+   "nameZh": "毒液滑行",
+   "nameJa": "ベノムスリップ",
+   "original": true,
+   "pokemon": [
+    "臭泥"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "對手都擲角色骰子，擲出【趴臥／倒立／橫躺（左）／橫躺（右）】嘅話，追加 20 傷害。",
+     "textZh": "對手也擲角色骰子，擲出【趴下／倒立／左側躺／右側躺】的話，追加 20 傷害。",
+     "textJa": "相手もキャラコロを振って、が出たなら、20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-01-08",
+   "nameZh": "劇毒炸彈",
+   "nameJa": "どくどくボンバー",
+   "original": true,
+   "pokemon": [
+    "臭泥"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "自己上一回合「毒瓦斯」嘅能量骰子成功嘅話，追加 30 傷害。",
+     "textZh": "自己上一回合「毒瓦斯」的能量骰子檢定成功的話，追加 30 傷害。",
+     "textJa": "前の自分の番、「どくガス」のエネコロが成功していたなら、30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-01-09",
+   "nameZh": "污泥衝撞",
+   "nameJa": "ヘドロタックル",
+   "original": true,
+   "pokemon": [
+    "臭泥"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "front",
+      "back"
+     ],
+     "textHk": "自己都受 20 傷害。",
+     "textZh": "自己也受到 20 傷害。",
+     "textJa": "このポケモンにも20ダメージ。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-01-10",
+   "nameZh": "騷擾毒液",
+   "nameJa": "いやがらせベノム",
+   "original": true,
+   "pokemon": [
+    "臭泥"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手上一回合招式嘅能量骰子失敗嘅話，追加 50 傷害。",
+     "textZh": "對手上一回合招式的能量骰子檢定失敗的話，追加 50 傷害。",
+     "textJa": "前の相手の番、相手のワザのエネコロが失敗していたなら、50ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-02-01",
+   "nameZh": "巨岩衝撞",
+   "nameJa": "がんせきタックル",
+   "original": false,
+   "pokemon": [
+    "大岩蛇"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘"
+   ],
+   "damage": 10,
+   "effectHk": "對手下一回合，自己受到嘅傷害 -10。",
+   "effectZh": "對手下一回合，自己受到的傷害 -10。",
+   "effectJa": "次の相手の番、このポケモンが受けるダメージを-10する。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "受到嘅傷害再 -20。",
+     "textZh": "受到的傷害再 -20。",
+     "textJa": "受けるダメージをさらに-20する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-02-02",
+   "nameZh": "落石",
+   "nameJa": "いわおとし",
+   "original": false,
+   "pokemon": [
+    "大岩蛇"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘",
+    "闘"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-02-03",
+   "nameZh": "岩石壁",
+   "nameJa": "ロックウォール",
+   "original": true,
+   "pokemon": [
+    "大岩蛇"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘",
+    "闘"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，自己受到嘅傷害 -30。",
+     "textZh": "對手下一回合，自己受到的傷害 -30。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージを-30する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-02-04",
+   "nameZh": "剛猛衝擊",
+   "nameJa": "ハードインパクト",
+   "original": true,
+   "pokemon": [
+    "大岩蛇"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘",
+    "闘",
+    "闘"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down"
+     ],
+     "textHk": "自己下一回合，能量骰子減少 1 個。",
+     "textZh": "自己下一回合，能量骰子減少 1 個。",
+     "textJa": "次の自分の番、自分のエネコロを1個少なくする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-02-05",
+   "nameZh": "陀螺球",
+   "nameJa": "ジャイロボール",
+   "original": false,
+   "pokemon": [
+    "大岩蛇"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "無",
+    "無"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "對手都擲角色骰子，擲出【倒立／趴臥】嘅話，追加 60 傷害。",
+     "textZh": "對手也擲角色骰子，擲出【倒立／趴下】的話，追加 60 傷害。",
+     "textJa": "相手もキャラコロを振って、が出たなら、60ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-02-06",
+   "nameZh": "衝撞",
+   "nameJa": "ぶつかる",
+   "original": false,
+   "pokemon": [
+    "大岩蛇"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-02-07",
+   "nameZh": "岩崩",
+   "nameJa": "いわなだれ",
+   "original": false,
+   "pokemon": [
+    "大岩蛇"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-02-08",
+   "nameZh": "狂野衝撞",
+   "nameJa": "ワイルドタックル",
+   "original": false,
+   "pokemon": [
+    "大岩蛇"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘",
+    "闘"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back",
+      "left",
+      "right"
+     ],
+     "textHk": "自己都受 20 傷害。",
+     "textZh": "自己也受到 20 傷害。",
+     "textJa": "このポケモンにも20ダメージ。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-02-09",
+   "nameZh": "岩石屏障",
+   "nameJa": "がんせきバリア",
+   "original": true,
+   "pokemon": [
+    "大岩蛇"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘",
+    "闘",
+    "闘"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "對手下一回合，自己受到嘅傷害 -50。",
+     "textZh": "對手下一回合，自己受到的傷害 -50。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージを-50する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-02-10",
+   "nameZh": "鐵尾",
+   "nameJa": "アイアンテール",
+   "original": false,
+   "pokemon": [
+    "大岩蛇"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "無",
+    "無"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，自己受到嘅傷害 -10。",
+     "textZh": "對手下一回合，自己受到的傷害 -10。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージを-10する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-03-01",
+   "nameZh": "集中",
+   "nameJa": "しゅうちゅう",
+   "original": true,
+   "pokemon": [
+    "凱羅斯"
+   ],
+   "type": "草",
+   "cost": [
+    "草"
+   ],
+   "damage": null,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "自己下一回合，能量骰子增加 2 個。",
+     "textZh": "自己下一回合，能量骰子增加 2 個。",
+     "textJa": "次の自分の番、自分のエネコロを2個多くする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-03-02",
+   "nameZh": "忍耐",
+   "nameJa": "たえる",
+   "original": true,
+   "pokemon": [
+    "凱羅斯"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草"
+   ],
+   "damage": null,
+   "effectHk": "對手下一回合，自己受到嘅傷害 -20。",
+   "effectZh": "對手下一回合，自己受到的傷害 -20。",
+   "effectJa": "次の相手の番、このポケモンが受けるダメージを-20する。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "受到嘅傷害再 -20。",
+     "textZh": "受到的傷害再 -20。",
+     "textJa": "受けるダメージをさらに-20する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-03-03",
+   "nameZh": "角撞",
+   "nameJa": "つのでたたく",
+   "original": false,
+   "pokemon": [
+    "凱羅斯"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-03-04",
+   "nameZh": "極落鉗",
+   "nameJa": "ハサミギロチン",
+   "original": false,
+   "pokemon": [
+    "凱羅斯"
+   ],
+   "type": "無",
+   "cost": [
+    "草",
+    "草",
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": null,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "造成 150 傷害。",
+     "textZh": "造成 150 傷害。",
+     "textJa": "150ダメージ与える。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-03-05",
+   "nameZh": "劈瓦",
+   "nameJa": "かわらわり",
+   "original": false,
+   "pokemon": [
+    "凱羅斯"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-03-06",
+   "nameZh": "蓄力鉗",
+   "nameJa": "チャージばさみ",
+   "original": true,
+   "pokemon": [
+    "凱羅斯"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "自己下一回合，能量骰子增加 1 個。",
+     "textZh": "自己下一回合，能量骰子增加 1 個。",
+     "textJa": "次の自分の番、自分のエネコロを1個多くする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-03-07",
+   "nameZh": "狂暴揮擊",
+   "nameJa": "ぎゃくじょうスイング",
+   "original": true,
+   "pokemon": [
+    "凱羅斯"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "自己上一回合招式嘅能量骰子失敗嘅話，追加 40 傷害。",
+     "textZh": "自己上一回合招式的能量骰子檢定失敗的話，追加 40 傷害。",
+     "textJa": "前の自分の番、自分のワザのエネコロが失敗していたなら、40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-03-08",
+   "nameZh": "突擊",
+   "nameJa": "とつげき",
+   "original": false,
+   "pokemon": [
+    "凱羅斯"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back"
+     ],
+     "textHk": "自己都受 20 傷害。",
+     "textZh": "自己也受到 20 傷害。",
+     "textJa": "このポケモンにも20ダメージ。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-03-09",
+   "nameZh": "必殺鉗",
+   "nameJa": "ひっさつばさみ",
+   "original": true,
+   "pokemon": [
+    "凱羅斯"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 80 傷害。",
+     "textZh": "追加 80 傷害。",
+     "textJa": "80ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-03-10",
+   "nameZh": "地獄翻滾",
+   "nameJa": "じごくぐるま",
+   "original": false,
+   "pokemon": [
+    "凱羅斯"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "自己都受 20 傷害。",
+   "effectZh": "自己也受到 20 傷害。",
+   "effectJa": "このポケモンにも20ダメージ。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "down",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-04-01",
+   "nameZh": "冰之翼",
+   "nameJa": "アイスウイング",
+   "original": false,
+   "pokemon": [
+    "急凍鳥"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手能量骰子減少 1 個。",
+     "textZh": "對手下一回合，對手能量骰子減少 1 個。",
+     "textJa": "次の相手の番、相手のエネコロを1個少なくする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-04-02",
+   "nameZh": "凍結之刃",
+   "nameJa": "いてつくやいば",
+   "original": true,
+   "pokemon": [
+    "急凍鳥"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手唔可以擲角色骰子。",
+     "textZh": "對手下一回合，對手不能擲角色骰子。",
+     "textJa": "次の相手の番、相手はキャラコロを振れない。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-04-03",
+   "nameZh": "暴風雪風暴",
+   "nameJa": "ブリザードストーム",
+   "original": true,
+   "pokemon": [
+    "急凍鳥"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-04-04",
+   "nameZh": "空氣利刃",
+   "nameJa": "エアカッター",
+   "original": false,
+   "pokemon": [
+    "急凍鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-04-05",
+   "nameZh": "羽息",
+   "nameJa": "はねやすめ",
+   "original": false,
+   "pokemon": [
+    "急凍鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空",
+    "空"
+   ],
+   "damage": null,
+   "effectHk": "自己回復 20 HP。",
+   "effectZh": "自己回復 20 HP。",
+   "effectJa": "このポケモンのHPを20回復する。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "再回復 20 HP。",
+     "textZh": "再回復 20 HP。",
+     "textJa": "さらに20回復する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-04-06",
+   "nameZh": "冰凍俯衝",
+   "nameJa": "フリーズダイブ",
+   "original": true,
+   "pokemon": [
+    "急凍鳥"
+   ],
+   "type": "水",
+   "cost": [
+    "水"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-04-07",
+   "nameZh": "冰之射擊",
+   "nameJa": "アイスショット",
+   "original": false,
+   "pokemon": [
+    "急凍鳥"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-04-08",
+   "nameZh": "極寒吐息",
+   "nameJa": "コールドブレス",
+   "original": false,
+   "pokemon": [
+    "急凍鳥"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手能量骰子減少 2 個。",
+     "textZh": "對手下一回合，對手能量骰子減少 2 個。",
+     "textJa": "次の相手の番、相手のエネコロを2個少なくする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-04-09",
+   "nameZh": "絕對零度",
+   "nameJa": "ぜったいれいど",
+   "original": false,
+   "pokemon": [
+    "急凍鳥"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "對手下一回合，對手能量骰子減少 2 個。仲要唔可以擲角色骰子。",
+     "textZh": "對手下一回合，對手能量骰子減少 2 個，而且不能擲角色骰子。",
+     "textJa": "次の相手の番、相手のエネコロを2個少なくする。さらにキャラコロを振れない。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-04-10",
+   "nameZh": "飛翔",
+   "nameJa": "そらをとぶ",
+   "original": false,
+   "pokemon": [
+    "急凍鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，自己唔會受到招式傷害。",
+     "textZh": "對手下一回合，自己不會受到招式傷害。",
+     "textJa": "次の相手の番、このポケモンはワザのダメージを受けない。"
+    },
+    {
+     "faces": [
+      "front",
+      "back",
+      "down"
+     ],
+     "textHk": "呢個招式會失敗。",
+     "textZh": "這個招式會失敗。",
+     "textJa": "このワザは失敗する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-05-01",
+   "nameZh": "電磁閃光",
+   "nameJa": "でんじフラッシュ",
+   "original": true,
+   "pokemon": [
+    "閃電鳥"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-05-02",
+   "nameZh": "電擊",
+   "nameJa": "でんきショック",
+   "original": false,
+   "pokemon": [
+    "閃電鳥"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-05-03",
+   "nameZh": "伏特連擊",
+   "nameJa": "ボルトラッシュ",
+   "original": true,
+   "pokemon": [
+    "閃電鳥"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷",
+    "雷",
+    "雷"
+   ],
+   "damage": 10,
+   "effectHk": "呢個招式合共擲 3 次角色骰子。",
+   "effectZh": "這個招式總共擲 3 次角色骰子。",
+   "effectJa": "このワザはキャラコロを合計3回振る。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "每次角色骰子成功，追加 30 傷害。",
+     "textZh": "每次角色骰子成功，追加 30 傷害。",
+     "textJa": "このワザでキャラコロが成功するたび、30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-05-04",
+   "nameZh": "燕返",
+   "nameJa": "つばめがえし",
+   "original": false,
+   "pokemon": [
+    "閃電鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-05-05",
+   "nameZh": "劈啪雷翼",
+   "nameJa": "バリバリウイング",
+   "original": true,
+   "pokemon": [
+    "閃電鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空",
+    "無",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-05-06",
+   "nameZh": "雙重打雷",
+   "nameJa": "ダブルサンダー",
+   "original": true,
+   "pokemon": [
+    "閃電鳥"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷"
+   ],
+   "damage": null,
+   "effectHk": "呢個招式合共擲 2 次角色骰子。",
+   "effectZh": "這個招式總共擲 2 次角色骰子。",
+   "effectJa": "このワザはキャラコロを合計2回振る。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "每次角色骰子成功，追加 20 傷害。",
+     "textZh": "每次角色骰子成功，追加 20 傷害。",
+     "textJa": "このワザでキャラコロが成功するたび、20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-05-07",
+   "nameZh": "電擊之箭",
+   "nameJa": "エレキアロー",
+   "original": true,
+   "pokemon": [
+    "閃電鳥"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-05-08",
+   "nameZh": "放電",
+   "nameJa": "ほうでん",
+   "original": false,
+   "pokemon": [
+    "閃電鳥"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷",
+    "雷"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-05-09",
+   "nameZh": "雷電鎖鏈",
+   "nameJa": "サンダーチェイン",
+   "original": true,
+   "pokemon": [
+    "閃電鳥"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷",
+    "雷",
+    "雷"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 30 傷害。再擲多一次角色骰子。 （可以重複到失敗為止。）",
+     "textZh": "追加 30 傷害。再擲一次角色骰子。（可重複直到失敗為止。）",
+     "textJa": "30ダメージ追加。もう1回キャラコロを振る。 （失敗するまで繰り返せる。）"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-05-10",
+   "nameZh": "飛翔",
+   "nameJa": "そらをとぶ",
+   "original": false,
+   "pokemon": [
+    "閃電鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，自己唔會受到招式傷害。",
+     "textZh": "對手下一回合，自己不會受到招式傷害。",
+     "textJa": "次の相手の番、このポケモンはワザのダメージを受けない。"
+    },
+    {
+     "faces": [
+      "front",
+      "back",
+      "down"
+     ],
+     "textHk": "呢個招式會失敗。",
+     "textZh": "這個招式會失敗。",
+     "textJa": "このワザは失敗する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-06-01",
+   "nameZh": "火焰之翼",
+   "nameJa": "ほのおのつばさ",
+   "original": false,
+   "pokemon": [
+    "火焰鳥"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    },
+    {
+     "faces": [
+      "left",
+      "right"
+     ],
+     "textHk": "自己都受 20 傷害。",
+     "textZh": "自己也受到 20 傷害。",
+     "textJa": "このポケモンにも20ダメージ。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-06-02",
+   "nameZh": "熱風",
+   "nameJa": "ねっぷう",
+   "original": false,
+   "pokemon": [
+    "火焰鳥"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-06-03",
+   "nameZh": "噴射火焰",
+   "nameJa": "かえんほうしゃ",
+   "original": false,
+   "pokemon": [
+    "火焰鳥"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back",
+      "left",
+      "right"
+     ],
+     "textHk": "自己下一回合，能量骰子減少 2 個。",
+     "textZh": "自己下一回合，能量骰子減少 2 個。",
+     "textJa": "次の自分の番、自分のエネコロを2個少なくする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-06-04",
+   "nameZh": "閃焰衝鋒",
+   "nameJa": "フレアドライブ",
+   "original": false,
+   "pokemon": [
+    "火焰鳥"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 50,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    },
+    {
+     "faces": [
+      "left",
+      "right",
+      "down"
+     ],
+     "textHk": "自己都受 40 傷害。",
+     "textZh": "自己也受到 40 傷害。",
+     "textJa": "このポケモンにも40ダメージ。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-06-05",
+   "nameZh": "暴風",
+   "nameJa": "ぼうふう",
+   "original": false,
+   "pokemon": [
+    "火焰鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 60 傷害。",
+     "textZh": "追加 60 傷害。",
+     "textJa": "60ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・A 組"
+   ]
+  },
+  {
+   "id": "eb01-06-06",
+   "nameZh": "火焰漩渦",
+   "nameJa": "ほのおのうず",
+   "original": false,
+   "pokemon": [
+    "火焰鳥"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    },
+    {
+     "faces": [
+      "back",
+      "down",
+      "left",
+      "right"
+     ],
+     "textHk": "自己下一回合，能量骰子減少 2 個。",
+     "textZh": "自己下一回合，能量骰子減少 2 個。",
+     "textJa": "次の自分の番、自分のエネコロを2個少なくする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-06-07",
+   "nameZh": "高溫吐息",
+   "nameJa": "ヒートブレス",
+   "original": false,
+   "pokemon": [
+    "火焰鳥"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back"
+     ],
+     "textHk": "自己都受 30 傷害。",
+     "textZh": "自己也受到 30 傷害。",
+     "textJa": "このポケモンにも30ダメージ。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-06-08",
+   "nameZh": "燃盡",
+   "nameJa": "もえつきる",
+   "original": false,
+   "pokemon": [
+    "火焰鳥"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 80,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "front",
+      "back",
+      "down"
+     ],
+     "textHk": "呢個招式會失敗。",
+     "textZh": "這個招式會失敗。",
+     "textJa": "このワザは失敗する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-06-09",
+   "nameZh": "翅膀連擊",
+   "nameJa": "ウイングラッシュ",
+   "original": true,
+   "pokemon": [
+    "火焰鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "eb01-06-10",
+   "nameZh": "飛翔",
+   "nameJa": "そらをとぶ",
+   "original": false,
+   "pokemon": [
+    "火焰鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，自己唔會受到招式傷害。",
+     "textZh": "對手下一回合，自己不會受到招式傷害。",
+     "textJa": "次の相手の番、このポケモンはワザのダメージを受けない。"
+    },
+    {
+     "faces": [
+      "front",
+      "back",
+      "down"
+     ],
+     "textHk": "呢個招式會失敗。",
+     "textZh": "這個招式會失敗。",
+     "textJa": "このワザは失敗する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 01・B 組"
+   ]
+  },
+  {
+   "id": "st01-01-01",
+   "nameZh": "藤鞭",
+   "nameJa": "つるのムチ",
+   "original": false,
+   "pokemon": [
+    "妙蛙種子"
+   ],
+   "type": "草",
+   "cost": [
+    "草"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 妙蛙種子 01"
+   ]
+  },
+  {
+   "id": "st01-01-02",
+   "nameZh": "飛葉快刀",
+   "nameJa": "はっぱカッター",
+   "original": false,
+   "pokemon": [
+    "妙蛙種子"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 妙蛙種子 01"
+   ]
+  },
+  {
+   "id": "st01-01-03",
+   "nameZh": "寄生種子",
+   "nameJa": "やどりぎのタネ",
+   "original": false,
+   "pokemon": [
+    "妙蛙種子"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手能量骰子減少 1 個。自己下一回合，能量骰子增加 1 個。",
+     "textZh": "對手下一回合，對手能量骰子減少 1 個。自己下一回合，能量骰子增加 1 個。",
+     "textJa": "次の相手の番、相手のエネコロを1個少なくする。次の自分の番、自分のエネコロを1個多くする。"
+    }
+   ],
+   "groups": [
+    "啟程套組 妙蛙種子 01"
+   ]
+  },
+  {
+   "id": "st01-01-04",
+   "nameZh": "打草結",
+   "nameJa": "くさむすび",
+   "original": false,
+   "pokemon": [
+    "妙蛙種子"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "選對手一個招式，對手下一回合唔可以用嗰個招式。",
+     "textZh": "選擇對手一個招式，對手下一回合不能使用該招式。",
+     "textJa": "相手のワザを1つ選ぶ。次の相手の番、そのワザは使えない。"
+    }
+   ],
+   "groups": [
+    "啟程套組 妙蛙種子 01"
+   ]
+  },
+  {
+   "id": "st01-01-05",
+   "nameZh": "突擊",
+   "nameJa": "とつげき",
+   "original": false,
+   "pokemon": [
+    "妙蛙種子"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back"
+     ],
+     "textHk": "自己都受 30 傷害。",
+     "textZh": "自己也受到 30 傷害。",
+     "textJa": "このポケモンにも30ダメージ。"
+    }
+   ],
+   "groups": [
+    "啟程套組 妙蛙種子 01"
+   ]
+  },
+  {
+   "id": "st01-01-06",
+   "nameZh": "終極吸取",
+   "nameJa": "ギガドレイン",
+   "original": false,
+   "pokemon": [
+    "妙蛙種子"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "自己回復 40 HP。",
+     "textZh": "自己回復 40 HP。",
+     "textJa": "このポケモンのHPを40回復する。"
+    }
+   ],
+   "groups": [
+    "啟程套組 妙蛙種子 01"
+   ]
+  },
+  {
+   "id": "st01-01-07",
+   "nameZh": "酸液炸彈",
+   "nameJa": "アシッドボム",
+   "original": false,
+   "pokemon": [
+    "妙蛙種子"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "無",
+    "無"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 妙蛙種子 01"
+   ]
+  },
+  {
+   "id": "st02-01-01",
+   "nameZh": "火花",
+   "nameJa": "ひのこ",
+   "original": false,
+   "pokemon": [
+    "小火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 小火龍 02"
+   ]
+  },
+  {
+   "id": "st02-01-02",
+   "nameZh": "升溫",
+   "nameJa": "ヒートアップ",
+   "original": true,
+   "pokemon": [
+    "小火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "自己下一回合，能量骰子增加 2 個。",
+     "textZh": "自己下一回合，能量骰子增加 2 個。",
+     "textJa": "次の自分の番、自分のエネコロを2個多くする。"
+    }
+   ],
+   "groups": [
+    "啟程套組 小火龍 02"
+   ]
+  },
+  {
+   "id": "st02-01-03",
+   "nameZh": "噴射火焰",
+   "nameJa": "かえんほうしゃ",
+   "original": false,
+   "pokemon": [
+    "小火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back",
+      "left",
+      "right"
+     ],
+     "textHk": "自己下一回合，能量骰子減少 1 個。",
+     "textZh": "自己下一回合，能量骰子減少 1 個。",
+     "textJa": "次の自分の番、自分のエネコロを1個少なくする。"
+    }
+   ],
+   "groups": [
+    "啟程套組 小火龍 02"
+   ]
+  },
+  {
+   "id": "st02-01-04",
+   "nameZh": "火焰牙",
+   "nameJa": "ほのおのキバ",
+   "original": false,
+   "pokemon": [
+    "小火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 小火龍 02"
+   ]
+  },
+  {
+   "id": "st02-01-05",
+   "nameZh": "烈焰風暴",
+   "nameJa": "フレアストーム",
+   "original": true,
+   "pokemon": [
+    "小火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "無",
+    "無",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "按擲出嘅火能量數量 ×10 追加傷害。",
+     "textZh": "依擲出的火能量數量 ×10 追加傷害。",
+     "textJa": "エネコロで出た炎エネルギーの数×10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 小火龍 02"
+   ]
+  },
+  {
+   "id": "st02-01-06",
+   "nameZh": "雷電拳",
+   "nameJa": "かみなりパンチ",
+   "original": false,
+   "pokemon": [
+    "小火龍"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "無",
+    "無"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 小火龍 02"
+   ]
+  },
+  {
+   "id": "st02-01-07",
+   "nameZh": "金屬爪",
+   "nameJa": "メタルクロー",
+   "original": false,
+   "pokemon": [
+    "小火龍"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "無",
+    "無"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 小火龍 02"
+   ]
+  },
+  {
+   "id": "st03-01-01",
+   "nameZh": "水槍",
+   "nameJa": "みずでっぽう",
+   "original": false,
+   "pokemon": [
+    "傑尼龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "back"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 傑尼龜 03"
+   ]
+  },
+  {
+   "id": "st03-01-02",
+   "nameZh": "縮入殼中",
+   "nameJa": "からにこもる",
+   "original": false,
+   "pokemon": [
+    "傑尼龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水"
+   ],
+   "damage": null,
+   "effectHk": "對手下一回合，自己受到嘅傷害 -20。",
+   "effectZh": "對手下一回合，自己受到的傷害 -20。",
+   "effectJa": "次の相手の番、このポケモンが受けるダメージを-20する。",
+   "koro": [
+    {
+     "faces": [
+      "back"
+     ],
+     "textHk": "自己回復 30 HP。",
+     "textZh": "自己回復 30 HP。",
+     "textJa": "このポケモンのHPを30回復する。"
+    }
+   ],
+   "groups": [
+    "啟程套組 傑尼龜 03"
+   ]
+  },
+  {
+   "id": "st03-01-03",
+   "nameZh": "水之波動",
+   "nameJa": "みずのはどう",
+   "original": false,
+   "pokemon": [
+    "傑尼龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 傑尼龜 03"
+   ]
+  },
+  {
+   "id": "st03-01-04",
+   "nameZh": "硬殼攻擊",
+   "nameJa": "シェルアタック",
+   "original": false,
+   "pokemon": [
+    "傑尼龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "對手下一回合，自己受到嘅傷害 -20。",
+     "textZh": "對手下一回合，自己受到的傷害 -20。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージを-20する。"
+    }
+   ],
+   "groups": [
+    "啟程套組 傑尼龜 03"
+   ]
+  },
+  {
+   "id": "st03-01-05",
+   "nameZh": "泡沫光線",
+   "nameJa": "バブルこうせん",
+   "original": false,
+   "pokemon": [
+    "傑尼龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "對手下一回合，對手能量骰子減少 1 個。",
+     "textZh": "對手下一回合，對手能量骰子減少 1 個。",
+     "textJa": "次の相手の番、相手のエネコロを1個少なくする。"
+    }
+   ],
+   "groups": [
+    "啟程套組 傑尼龜 03"
+   ]
+  },
+  {
+   "id": "st03-01-06",
+   "nameZh": "水流怒濤",
+   "nameJa": "ハイドロアンガー",
+   "original": true,
+   "pokemon": [
+    "傑尼龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "自己剩餘 HP 40 或以下時，追加 60 傷害。",
+     "textZh": "自己剩餘 HP 40 以下時，追加 60 傷害。",
+     "textJa": "このポケモンの残りHPが40以下なら、60ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 傑尼龜 03"
+   ]
+  },
+  {
+   "id": "st03-01-07",
+   "nameZh": "潑泥",
+   "nameJa": "マッドショット",
+   "original": false,
+   "pokemon": [
+    "傑尼龜"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 傑尼龜 03"
+   ]
+  },
+  {
+   "id": "st04-01-01",
+   "nameZh": "咬",
+   "nameJa": "かじる",
+   "original": false,
+   "pokemon": [
+    "皮卡丘"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 皮卡丘 04"
+   ]
+  },
+  {
+   "id": "st04-01-02",
+   "nameZh": "電擊",
+   "nameJa": "でんきショック",
+   "original": false,
+   "pokemon": [
+    "皮卡丘"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "down",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 皮卡丘 04"
+   ]
+  },
+  {
+   "id": "st04-01-03",
+   "nameZh": "電擊連打",
+   "nameJa": "エレキラッシュ",
+   "original": true,
+   "pokemon": [
+    "皮卡丘"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷"
+   ],
+   "damage": 20,
+   "effectHk": "呢個招式唔計算弱點。",
+   "effectZh": "這個招式不計算弱點。",
+   "effectJa": "このワザは弱点を計算しない。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "再使用一次「電擊連打」。 （可以重複到失敗為止。）",
+     "textZh": "再使用一次「電擊連打」。（可重複直到失敗為止。）",
+     "textJa": "もう1回「エレキラッシュ」を使う。 （失敗するまでくり返せる。）"
+    }
+   ],
+   "groups": [
+    "啟程套組 皮卡丘 04"
+   ]
+  },
+  {
+   "id": "st04-01-04",
+   "nameZh": "十萬伏特",
+   "nameJa": "10まんボルト",
+   "original": false,
+   "pokemon": [
+    "皮卡丘"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷",
+    "雷"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "front",
+      "back"
+     ],
+     "textHk": "自己下一回合，能量骰子減少 2 個。",
+     "textZh": "自己下一回合，能量骰子減少 2 個。",
+     "textJa": "次の自分の番、自分のエネコロを2個少なくする。"
+    }
+   ],
+   "groups": [
+    "啟程套組 皮卡丘 04"
+   ]
+  },
+  {
+   "id": "st04-01-05",
+   "nameZh": "打雷",
+   "nameJa": "かみなり",
+   "original": false,
+   "pokemon": [
+    "皮卡丘"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷",
+    "雷"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 60 傷害。",
+     "textZh": "追加 60 傷害。",
+     "textJa": "60ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 皮卡丘 04"
+   ]
+  },
+  {
+   "id": "st04-01-06",
+   "nameZh": "伏特攻擊",
+   "nameJa": "ボルテッカー",
+   "original": false,
+   "pokemon": [
+    "皮卡丘"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷",
+    "雷",
+    "雷"
+   ],
+   "damage": 40,
+   "effectHk": "自己都受 30 傷害。",
+   "effectZh": "自己也受到 30 傷害。",
+   "effectJa": "このポケモンにも30ダメージ。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 皮卡丘 04"
+   ]
+  },
+  {
+   "id": "st04-01-07",
+   "nameZh": "鐵尾",
+   "nameJa": "アイアンテール",
+   "original": false,
+   "pokemon": [
+    "皮卡丘"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "對手下一回合，自己受到嘅傷害 -10。",
+     "textZh": "對手下一回合，自己受到的傷害 -10。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージを-10する。"
+    }
+   ],
+   "groups": [
+    "啟程套組 皮卡丘 04"
+   ]
+  },
+  {
+   "id": "st05-01-01",
+   "nameZh": "擺尾拍擊",
+   "nameJa": "しっぽではたく",
+   "original": false,
+   "pokemon": [
+    "伊布"
+   ],
+   "type": "無",
+   "cost": [
+    "空"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 伊布 05"
+   ]
+  },
+  {
+   "id": "st05-01-02",
+   "nameZh": "撞擊",
+   "nameJa": "たいあたり",
+   "original": false,
+   "pokemon": [
+    "伊布"
+   ],
+   "type": "無",
+   "cost": [
+    "空",
+    "空"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 伊布 05"
+   ]
+  },
+  {
+   "id": "st05-01-03",
+   "nameZh": "猛撞",
+   "nameJa": "とっしん",
+   "original": false,
+   "pokemon": [
+    "伊布"
+   ],
+   "type": "無",
+   "cost": [
+    "空",
+    "空"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back"
+     ],
+     "textHk": "自己都受 20 傷害。",
+     "textZh": "自己也受到 20 傷害。",
+     "textJa": "このポケモンにも20ダメージ。"
+    }
+   ],
+   "groups": [
+    "啟程套組 伊布 05"
+   ]
+  },
+  {
+   "id": "st05-01-04",
+   "nameZh": "亂蹦亂跳",
+   "nameJa": "はねまわる",
+   "original": false,
+   "pokemon": [
+    "伊布"
+   ],
+   "type": "無",
+   "cost": [
+    "空",
+    "空",
+    "空"
+   ],
+   "damage": null,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "造成 70 傷害。",
+     "textZh": "造成 70 傷害。",
+     "textJa": "70ダメージ与える。"
+    },
+    {
+     "faces": [
+      "front",
+      "back"
+     ],
+     "textHk": "造成 40 傷害。",
+     "textZh": "造成 40 傷害。",
+     "textJa": "40ダメージ与える。"
+    },
+    {
+     "faces": [
+      "down",
+      "left",
+      "right"
+     ],
+     "textHk": "造成 20 傷害。",
+     "textZh": "造成 20 傷害。",
+     "textJa": "20ダメージ与える。"
+    }
+   ],
+   "groups": [
+    "啟程套組 伊布 05"
+   ]
+  },
+  {
+   "id": "st05-01-05",
+   "nameZh": "全力衝刺",
+   "nameJa": "ぜんりょくダッシュ",
+   "original": true,
+   "pokemon": [
+    "伊布"
+   ],
+   "type": "無",
+   "cost": [
+    "無",
+    "無",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 伊布 05"
+   ]
+  },
+  {
+   "id": "st05-01-06",
+   "nameZh": "撒嬌",
+   "nameJa": "あまえる",
+   "original": false,
+   "pokemon": [
+    "伊布"
+   ],
+   "type": "超",
+   "cost": [
+    "超"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手能量骰子減少 2 個。",
+     "textZh": "對手下一回合，對手能量骰子減少 2 個。",
+     "textJa": "次の相手の番、相手のエネコロを2個少なくする。"
+    }
+   ],
+   "groups": [
+    "啟程套組 伊布 05"
+   ]
+  },
+  {
+   "id": "st05-01-07",
+   "nameZh": "咬住",
+   "nameJa": "かみつく",
+   "original": false,
+   "pokemon": [
+    "伊布"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "無",
+    "無"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 伊布 05"
+   ]
+  },
+  {
+   "id": "st06-01-01",
+   "nameZh": "念力",
+   "nameJa": "ねんりき",
+   "original": false,
+   "pokemon": [
+    "夢幻"
+   ],
+   "type": "超",
+   "cost": [
+    "超"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 夢幻 06"
+   ]
+  },
+  {
+   "id": "st06-01-02",
+   "nameZh": "幻象光線",
+   "nameJa": "サイケこうせん",
+   "original": false,
+   "pokemon": [
+    "夢幻"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "down"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 夢幻 06"
+   ]
+  },
+  {
+   "id": "st06-01-03",
+   "nameZh": "屏障",
+   "nameJa": "バリアー",
+   "original": false,
+   "pokemon": [
+    "夢幻"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超"
+   ],
+   "damage": null,
+   "effectHk": "對手下一回合，自己受到嘅傷害 -20。",
+   "effectZh": "對手下一回合，自己受到的傷害 -20。",
+   "effectJa": "次の相手の番、このポケモンが受けるダメージを-20する。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "受到嘅傷害再 -30。",
+     "textZh": "受到的傷害再 -30。",
+     "textJa": "受けるダメージをさらに-30する。"
+    }
+   ],
+   "groups": [
+    "啟程套組 夢幻 06"
+   ]
+  },
+  {
+   "id": "st06-01-04",
+   "nameZh": "記憶跳接",
+   "nameJa": "メモリースキップ",
+   "original": false,
+   "pokemon": [
+    "夢幻"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "選對手一個招式，對手下一回合唔可以用嗰個招式。",
+     "textZh": "選擇對手一個招式，對手下一回合不能使用該招式。",
+     "textJa": "相手のワザを1つ選ぶ。次の相手の番、そのワザは使えない。"
+    }
+   ],
+   "groups": [
+    "啟程套組 夢幻 06"
+   ]
+  },
+  {
+   "id": "st06-01-05",
+   "nameZh": "精神射擊",
+   "nameJa": "サイコショット",
+   "original": false,
+   "pokemon": [
+    "夢幻"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超",
+    "超"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "down",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 夢幻 06"
+   ]
+  },
+  {
+   "id": "st06-01-06",
+   "nameZh": "精神強念",
+   "nameJa": "サイコキネシス",
+   "original": false,
+   "pokemon": [
+    "夢幻"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超",
+    "超"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "對手擲 3 個能量骰子，按出得最多嗰種能量嘅數量 ×10 追加傷害。",
+     "textZh": "對手擲 3 個能量骰子，依出現最多的那種能量的數量 ×10 追加傷害。",
+     "textJa": "相手はエネコロを3個振る。一番多く出たタイプのエネルギーの数×10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 夢幻 06"
+   ]
+  },
+  {
+   "id": "st06-01-07",
+   "nameZh": "反射屏障",
+   "nameJa": "リフレクション",
+   "original": true,
+   "pokemon": [
+    "夢幻"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超",
+    "超",
+    "超"
+   ],
+   "damage": null,
+   "effectHk": "對對手造成佢最後選嘅招式所寫嘅傷害。（唔計嗰個招式嘅角色骰子效果。）",
+   "effectZh": "對對手造成他最後選擇的招式上所寫的傷害。（不計該招式的角色骰子效果。）",
+   "effectJa": "相手が最後に選んだワザに書かれているダメージを相手に与える。（選んだワザのキャラコロの効果は無視する。）",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "呢個招式造成嘅傷害變成兩倍。",
+     "textZh": "這個招式造成的傷害變成兩倍。",
+     "textJa": "このワザで与えるダメージは2倍になる。"
+    }
+   ],
+   "groups": [
+    "啟程套組 夢幻 06"
+   ]
+  },
+  {
+   "id": "st07-01-01",
+   "nameZh": "瓦斯包圍",
+   "nameJa": "ガスでつつむ",
+   "original": false,
+   "pokemon": [
+    "耿鬼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 耿鬼 07"
+   ]
+  },
+  {
+   "id": "st07-01-02",
+   "nameZh": "陰森射擊",
+   "nameJa": "ホロウショット",
+   "original": false,
+   "pokemon": [
+    "耿鬼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 耿鬼 07"
+   ]
+  },
+  {
+   "id": "st07-01-03",
+   "nameZh": "倒豎蔥",
+   "nameJa": "まっさかさま",
+   "original": true,
+   "pokemon": [
+    "耿鬼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手角色骰子方向變成【倒立】。",
+     "textZh": "對手下一回合，對手角色骰子方向變成【倒立】。",
+     "textJa": "次の相手の番、相手のキャラコロの向きを【倒立】にする。"
+    }
+   ],
+   "groups": [
+    "啟程套組 耿鬼 07"
+   ]
+  },
+  {
+   "id": "st07-01-04",
+   "nameZh": "影子束縛",
+   "nameJa": "かげしばり",
+   "original": false,
+   "pokemon": [
+    "耿鬼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手唔可以擲角色骰子。",
+     "textZh": "對手下一回合，對手不能擲角色骰子。",
+     "textJa": "次の相手の番、相手はキャラコロを振れない。"
+    }
+   ],
+   "groups": [
+    "啟程套組 耿鬼 07"
+   ]
+  },
+  {
+   "id": "st07-01-05",
+   "nameZh": "污泥炸彈",
+   "nameJa": "ヘドロばくだん",
+   "original": false,
+   "pokemon": [
+    "耿鬼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 耿鬼 07"
+   ]
+  },
+  {
+   "id": "st07-01-06",
+   "nameZh": "幽靈戲法",
+   "nameJa": "ファントムトリック",
+   "original": true,
+   "pokemon": [
+    "耿鬼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "down",
+      "front",
+      "back"
+     ],
+     "textHk": "對手擲 3 次角色骰子，每次擲出【倒立／趴臥】就追加 40 傷害。",
+     "textZh": "對手擲 3 次角色骰子，每次擲出【倒立／趴下】就追加 40 傷害。",
+     "textJa": "相手はキャラコロを3回振って、【倒立／趴臥】が出るたび40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 耿鬼 07"
+   ]
+  },
+  {
+   "id": "st07-01-07",
+   "nameZh": "精神波",
+   "nameJa": "サイコウェーブ",
+   "original": false,
+   "pokemon": [
+    "耿鬼"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 耿鬼 07"
+   ]
+  },
+  {
+   "id": "st08-01-01",
+   "nameZh": "光束",
+   "nameJa": "ビーム",
+   "original": false,
+   "pokemon": [
+    "巨金怪"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 巨金怪 08"
+   ]
+  },
+  {
+   "id": "st08-01-02",
+   "nameZh": "四則運算",
+   "nameJa": "しそくえんざん",
+   "original": true,
+   "pokemon": [
+    "巨金怪"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "鋼"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "自己下一回合，自己擲嘅角色骰子方向，變成呢個招式擲出嘅角色骰子方向。",
+     "textZh": "自己下一回合，自己擲的角色骰子方向，變成這個招式擲出的角色骰子方向。",
+     "textJa": "次の自分の番、自分が振るキャラコロの向きを、このワザで出たキャラコロの向きにする。"
+    }
+   ],
+   "groups": [
+    "啟程套組 巨金怪 08"
+   ]
+  },
+  {
+   "id": "st08-01-03",
+   "nameZh": "廣域壓制",
+   "nameJa": "ワイドプレス",
+   "original": true,
+   "pokemon": [
+    "巨金怪"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "鋼"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 巨金怪 08"
+   ]
+  },
+  {
+   "id": "st08-01-04",
+   "nameZh": "直擊印章",
+   "nameJa": "ストレートスタンプ",
+   "original": true,
+   "pokemon": [
+    "巨金怪"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "鋼",
+    "鋼"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 巨金怪 08"
+   ]
+  },
+  {
+   "id": "st08-01-05",
+   "nameZh": "彗星拳",
+   "nameJa": "コメットパンチ",
+   "original": false,
+   "pokemon": [
+    "巨金怪"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "鋼",
+    "鋼"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 巨金怪 08"
+   ]
+  },
+  {
+   "id": "st08-01-06",
+   "nameZh": "重磅衝撞",
+   "nameJa": "ヘビーボンバー",
+   "original": false,
+   "pokemon": [
+    "巨金怪"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "鋼",
+    "鋼",
+    "鋼"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "front",
+      "back"
+     ],
+     "textHk": "自己下一回合，能量骰子減少 2 個。",
+     "textZh": "自己下一回合，能量骰子減少 2 個。",
+     "textJa": "次の自分の番、自分のエネコロを2個少なくする。"
+    }
+   ],
+   "groups": [
+    "啟程套組 巨金怪 08"
+   ]
+  },
+  {
+   "id": "st08-01-07",
+   "nameZh": "大爆炸",
+   "nameJa": "だいばくはつ",
+   "original": false,
+   "pokemon": [
+    "巨金怪"
+   ],
+   "type": "無",
+   "cost": [
+    "無",
+    "無",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 100,
+   "effectHk": "自己都受 120 傷害。",
+   "effectZh": "自己也受到 120 傷害。",
+   "effectJa": "このポケモンにも120ダメージ。",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "取消呢個招式對自己嘅傷害。",
+     "textZh": "取消這個招式對自己的傷害。",
+     "textJa": "このワザの自分へのダメージをなくす。"
+    }
+   ],
+   "groups": [
+    "啟程套組 巨金怪 08"
+   ]
+  },
+  {
+   "id": "st09-01-01",
+   "nameZh": "踢",
+   "nameJa": "キック",
+   "original": false,
+   "pokemon": [
+    "路卡利歐"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 路卡利歐 09"
+   ]
+  },
+  {
+   "id": "st09-01-02",
+   "nameZh": "發勁",
+   "nameJa": "はっけい",
+   "original": false,
+   "pokemon": [
+    "路卡利歐"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "對手下一回合，對手能量骰子減少 1 個。",
+     "textZh": "對手下一回合，對手能量骰子減少 1 個。",
+     "textJa": "次の相手の番、相手のエネコロを1個少なくする。"
+    }
+   ],
+   "groups": [
+    "啟程套組 路卡利歐 09"
+   ]
+  },
+  {
+   "id": "st09-01-03",
+   "nameZh": "波動關節",
+   "nameJa": "はどうナックル",
+   "original": false,
+   "pokemon": [
+    "路卡利歐"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "自己剩餘 HP 80 或以下時，追加 30 傷害。",
+     "textZh": "自己剩餘 HP 80 或以下時，追加 30 傷害。",
+     "textJa": "このポケモンの残りHPが80以下なら、30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 路卡利歐 09"
+   ]
+  },
+  {
+   "id": "st09-01-04",
+   "nameZh": "迴旋踢",
+   "nameJa": "まわしげり",
+   "original": false,
+   "pokemon": [
+    "路卡利歐"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘",
+    "闘"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 路卡利歐 09"
+   ]
+  },
+  {
+   "id": "st09-01-05",
+   "nameZh": "氣場突刺",
+   "nameJa": "オーラづき",
+   "original": true,
+   "pokemon": [
+    "路卡利歐"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘",
+    "闘"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "自己剩餘 HP 80 或以下時，對手下一回合，自己受到嘅傷害 -20。",
+     "textZh": "自己剩餘 HP 80 或以下時，對手下一回合，自己受到的傷害 -20。",
+     "textJa": "このポケモンの残りHPが80以下なら、次の相手の番、このポケモンが受けるダメージを-20する。"
+    }
+   ],
+   "groups": [
+    "啟程套組 路卡利歐 09"
+   ]
+  },
+  {
+   "id": "st09-01-06",
+   "nameZh": "波導彈",
+   "nameJa": "はどうだん",
+   "original": false,
+   "pokemon": [
+    "路卡利歐"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘",
+    "闘",
+    "闘"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "自己剩餘 HP 40 或以下時，追加 50 傷害。",
+     "textZh": "自己剩餘 HP 40 或以下時，追加 50 傷害。",
+     "textJa": "このポケモンの残りHPが40以下なら、50ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 路卡利歐 09"
+   ]
+  },
+  {
+   "id": "st09-01-07",
+   "nameZh": "金屬爪",
+   "nameJa": "メタルクロー",
+   "original": false,
+   "pokemon": [
+    "路卡利歐"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 路卡利歐 09"
+   ]
+  },
+  {
+   "id": "st10-01-01",
+   "nameZh": "啄",
+   "nameJa": "つつく",
+   "original": false,
+   "pokemon": [
+    "七夕青鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 七夕青鳥 10"
+   ]
+  },
+  {
+   "id": "st10-01-02",
+   "nameZh": "輕飄飄飛行",
+   "nameJa": "ふわふわひこう",
+   "original": true,
+   "pokemon": [
+    "七夕青鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空",
+    "空"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手嘅角色骰子擲出【橫躺（左）／橫躺（右）】嘅話，自己唔會受到嗰個招式嘅傷害。（傷害以外嘅效果照受。）",
+     "textZh": "對手下一回合，對手的角色骰子擲出【左側躺／右側躺】的話，自己不會受到那個招式的傷害。（傷害以外的效果照受。）",
+     "textJa": "次の相手の番、相手が使うワザのキャラコロで【橫躺（左）／橫躺（右）】が出たなら、そのワザのダメージを受けない。（ダメージ以外の効果は受ける。）"
+    }
+   ],
+   "groups": [
+    "啟程套組 七夕青鳥 10"
+   ]
+  },
+  {
+   "id": "st10-01-03",
+   "nameZh": "羽息",
+   "nameJa": "はねやすめ",
+   "original": false,
+   "pokemon": [
+    "七夕青鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空",
+    "空"
+   ],
+   "damage": null,
+   "effectHk": "自己回復 20 HP。",
+   "effectZh": "自己回復 20 HP。",
+   "effectJa": "このポケモンのHPを20回復する。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "再回復 20 HP。",
+     "textZh": "再回復 20 HP。",
+     "textJa": "さらに20回復する。"
+    }
+   ],
+   "groups": [
+    "啟程套組 七夕青鳥 10"
+   ]
+  },
+  {
+   "id": "st10-01-04",
+   "nameZh": "燕返",
+   "nameJa": "つばめがえし",
+   "original": false,
+   "pokemon": [
+    "七夕青鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空",
+    "空",
+    "空"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 七夕青鳥 10"
+   ]
+  },
+  {
+   "id": "st10-01-05",
+   "nameZh": "飛翔",
+   "nameJa": "そらをとぶ",
+   "original": false,
+   "pokemon": [
+    "七夕青鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空",
+    "空",
+    "空"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，自己唔會受到招式傷害。（傷害以外嘅效果照受。）",
+     "textZh": "對手下一回合，自己不會受到招式傷害。（傷害以外的效果照受。）",
+     "textJa": "次の相手の番、このポケモンはワザのダメージを受けない。（ダメージ以外の効果は受ける。）"
+    },
+    {
+     "faces": [
+      "down",
+      "front",
+      "back"
+     ],
+     "textHk": "呢個招式會失敗。",
+     "textZh": "這個招式會失敗。",
+     "textJa": "このワザは失敗する。"
+    }
+   ],
+   "groups": [
+    "啟程套組 七夕青鳥 10"
+   ]
+  },
+  {
+   "id": "st10-01-06",
+   "nameZh": "神鳥猛擊",
+   "nameJa": "ゴッドバード",
+   "original": false,
+   "pokemon": [
+    "七夕青鳥"
+   ],
+   "type": "空",
+   "cost": [
+    "空",
+    "空",
+    "空",
+    "空"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 50 傷害。",
+     "textZh": "追加 50 傷害。",
+     "textJa": "50ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back"
+     ],
+     "textHk": "自己下一回合，能量骰子減少 2 個。",
+     "textZh": "自己下一回合，能量骰子減少 2 個。",
+     "textJa": "次の自分の番、自分の振るエネコロを2個少なくする。"
+    }
+   ],
+   "groups": [
+    "啟程套組 七夕青鳥 10"
+   ]
+  },
+  {
+   "id": "st10-01-07",
+   "nameZh": "月亮之力",
+   "nameJa": "ムーンフォース",
+   "original": false,
+   "pokemon": [
+    "七夕青鳥"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手係〔龍〕屬性嘅話，追加 40 傷害。",
+     "textZh": "對手是〔龍〕屬性的話，追加 40 傷害。",
+     "textJa": "相手が〔龍〕タイプなら、40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 七夕青鳥 10"
+   ]
+  },
+  {
+   "id": "st11-01-01",
+   "nameZh": "龍之波動",
+   "nameJa": "りゅうのはどう",
+   "original": false,
+   "pokemon": [
+    "快龍"
+   ],
+   "type": "竜",
+   "cost": [
+    "水",
+    "雷"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back"
+     ],
+     "textHk": "自己下一回合，能量骰子減少 1 個。",
+     "textZh": "自己下一回合，能量骰子減少 1 個。",
+     "textJa": "次の自分の番、自分の振るエネコロを1個少なくする。"
+    }
+   ],
+   "groups": [
+    "啟程套組 快龍 11"
+   ]
+  },
+  {
+   "id": "st11-01-02",
+   "nameZh": "利爪劈擊",
+   "nameJa": "ツメできりさく",
+   "original": false,
+   "pokemon": [
+    "快龍"
+   ],
+   "type": "竜",
+   "cost": [
+    "雷",
+    "雷"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 快龍 11"
+   ]
+  },
+  {
+   "id": "st11-01-03",
+   "nameZh": "砸碎",
+   "nameJa": "たたきつぶす",
+   "original": false,
+   "pokemon": [
+    "快龍"
+   ],
+   "type": "竜",
+   "cost": [
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 快龍 11"
+   ]
+  },
+  {
+   "id": "st11-01-04",
+   "nameZh": "龍之爆破",
+   "nameJa": "ドラゴンブラスト",
+   "original": false,
+   "pokemon": [
+    "快龍"
+   ],
+   "type": "竜",
+   "cost": [
+    "水",
+    "水",
+    "水",
+    "雷",
+    "雷"
+   ],
+   "damage": 60,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 快龍 11"
+   ]
+  },
+  {
+   "id": "st11-01-05",
+   "nameZh": "鱗片壓制",
+   "nameJa": "スケイルプレス",
+   "original": true,
+   "pokemon": [
+    "快龍"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "對手下一回合，自己受到嘅傷害 -50。",
+     "textZh": "對手下一回合，自己受到的傷害 -50。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージを-50する。"
+    }
+   ],
+   "groups": [
+    "啟程套組 快龍 11"
+   ]
+  },
+  {
+   "id": "st11-01-06",
+   "nameZh": "颶風之尾",
+   "nameJa": "ハリケーンテール",
+   "original": false,
+   "pokemon": [
+    "快龍"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷",
+    "無",
+    "無"
+   ],
+   "damage": 20,
+   "effectHk": "呢個招式合共擲 3 次角色骰子。",
+   "effectZh": "這個招式總共擲 3 次角色骰子。",
+   "effectJa": "このワザはキャラコロを合計3回振る。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "每次角色骰子成功，追加 20 傷害。",
+     "textZh": "每次角色骰子成功，追加 20 傷害。",
+     "textJa": "このワザでキャラコロが成功するたび、20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 快龍 11"
+   ]
+  },
+  {
+   "id": "st11-01-07",
+   "nameZh": "神速",
+   "nameJa": "しんそく",
+   "original": false,
+   "pokemon": [
+    "快龍"
+   ],
+   "type": "無",
+   "cost": [
+    "無",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "啟程套組 快龍 11"
+   ]
+  },
+  {
+   "id": "eb02-01-05",
+   "nameZh": "試刀",
+   "nameJa": "つじぎり",
+   "original": false,
+   "pokemon": [
+    "甲賀忍蛙"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-01-06",
+   "nameZh": "水槍",
+   "nameJa": "みずでっぽう",
+   "original": false,
+   "pokemon": [
+    "甲賀忍蛙"
+   ],
+   "type": "水",
+   "cost": [
+    "水"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-01-07",
+   "nameZh": "霧斬",
+   "nameJa": "かすみぎり",
+   "original": true,
+   "pokemon": [
+    "甲賀忍蛙"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-01-08",
+   "nameZh": "影分身之術",
+   "nameJa": "ぶんしんのじゅつ",
+   "original": true,
+   "pokemon": [
+    "甲賀忍蛙"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": null,
+   "effectHk": "呢個招式合共擲 2 次角色骰子。",
+   "effectZh": "這個招式總共擲 2 次角色骰子。",
+   "effectJa": "このワザはキャラコロを合計2回振る。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "每次角色骰子成功，追加 40 傷害。",
+     "textZh": "每次角色骰子成功，追加 40 傷害。",
+     "textJa": "このワザでキャラコロが成功するたび、40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-01-09",
+   "nameZh": "劈開",
+   "nameJa": "くさわけ",
+   "original": false,
+   "pokemon": [
+    "甲賀忍蛙"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "無",
+    "無"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-01-10",
+   "nameZh": "踢倒",
+   "nameJa": "けたぐり",
+   "original": false,
+   "pokemon": [
+    "甲賀忍蛙"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "無",
+    "無"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-02-01",
+   "nameZh": "拍打",
+   "nameJa": "たたく",
+   "original": false,
+   "pokemon": [
+    "小鍛匠"
+   ],
+   "type": "超",
+   "cost": [
+    "超"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-02-02",
+   "nameZh": "妖精之風",
+   "nameJa": "ようせいのかぜ",
+   "original": true,
+   "pokemon": [
+    "小鍛匠"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-02-03",
+   "nameZh": "鐵鎚打擊",
+   "nameJa": "ハンマーストライク",
+   "original": true,
+   "pokemon": [
+    "小鍛匠"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超",
+    "超"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 60 傷害。",
+     "textZh": "追加 60 傷害。",
+     "textJa": "60ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "left",
+      "right"
+     ],
+     "textHk": "自己下一回合，能量骰子減少 2 個。",
+     "textZh": "自己下一回合，能量骰子減少 2 個。",
+     "textJa": "次の自分の番、自分のエネコロを2個少なくする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-02-04",
+   "nameZh": "撒嬌",
+   "nameJa": "じゃれつく",
+   "original": false,
+   "pokemon": [
+    "小鍛匠"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超",
+    "超",
+    "超"
+   ],
+   "damage": 10,
+   "effectHk": "對手下一回合，對手能量骰子減少 1 個。",
+   "effectZh": "對手下一回合，對手能量骰子減少 1 個。",
+   "effectJa": "次の相手の番、相手の振るエネコロを1個少なくする。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-02-05",
+   "nameZh": "金屬爪",
+   "nameJa": "メタルクロー",
+   "original": false,
+   "pokemon": [
+    "小鍛匠"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "無"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-02-06",
+   "nameZh": "撞擊",
+   "nameJa": "どつく",
+   "original": true,
+   "pokemon": [
+    "小鍛匠"
+   ],
+   "type": "超",
+   "cost": [
+    "超"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-02-07",
+   "nameZh": "吸取之吻",
+   "nameJa": "ドレインキッス",
+   "original": false,
+   "pokemon": [
+    "小鍛匠"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超"
+   ],
+   "damage": 10,
+   "effectHk": "自己回復 10 HP。",
+   "effectZh": "自己回復 10 HP。",
+   "effectJa": "このポケモンのHPを10回復する。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-02-08",
+   "nameZh": "哭喊",
+   "nameJa": "なきわめく",
+   "original": true,
+   "pokemon": [
+    "小鍛匠"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超",
+    "超"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-02-09",
+   "nameZh": "狂野印章",
+   "nameJa": "ワイルドスタンプ",
+   "original": true,
+   "pokemon": [
+    "小鍛匠"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超",
+    "超"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 50 傷害。",
+     "textZh": "追加 50 傷害。",
+     "textJa": "50ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "front",
+      "back"
+     ],
+     "textHk": "自己都受 30 傷害。",
+     "textZh": "自己也受到 30 傷害。",
+     "textJa": "このポケモンにも30ダメージ。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-02-10",
+   "nameZh": "奇蹟衝擊",
+   "nameJa": "ワンダーインパクト",
+   "original": true,
+   "pokemon": [
+    "小鍛匠"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超",
+    "超",
+    "超"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 60 傷害。",
+     "textZh": "追加 60 傷害。",
+     "textJa": "60ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-06-01",
+   "nameZh": "拍擊",
+   "nameJa": "はたく",
+   "original": false,
+   "pokemon": [
+    "吉利蛋"
+   ],
+   "type": "無",
+   "cost": [
+    "空",
+    "空"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-06-02",
+   "nameZh": "幸運衝撞",
+   "nameJa": "チャンスタックル",
+   "original": true,
+   "pokemon": [
+    "吉利蛋"
+   ],
+   "type": "無",
+   "cost": [
+    "空",
+    "空"
+   ],
+   "damage": 20,
+   "effectHk": "自己下一回合，可以重新擲角色骰子 1 次。",
+   "effectZh": "自己下一回合，可以重新擲角色骰子 1 次。",
+   "effectJa": "次の自分の番、キャラコロを1回振りなおせる。",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "唔係重新擲 1 次，而係 2 次。",
+     "textZh": "不是重新擲 1 次，而是 2 次。",
+     "textJa": "1回ではなく2回振りなおせる。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-06-03",
+   "nameZh": "滾圓攻擊",
+   "nameJa": "まるまるアタック",
+   "original": true,
+   "pokemon": [
+    "吉利蛋"
+   ],
+   "type": "無",
+   "cost": [
+    "空",
+    "空",
+    "空"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 50 傷害。",
+     "textZh": "追加 50 傷害。",
+     "textJa": "50ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-06-04",
+   "nameZh": "吸取巴掌",
+   "nameJa": "ドレインビンタ",
+   "original": false,
+   "pokemon": [
+    "吉利蛋"
+   ],
+   "type": "無",
+   "cost": [
+    "空",
+    "空",
+    "空",
+    "空"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "自己回復 50 HP。",
+     "textZh": "自己回復 50 HP。",
+     "textJa": "このポケモンのHPを50回復する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-06-05",
+   "nameZh": "暗影球",
+   "nameJa": "シャドーボール",
+   "original": false,
+   "pokemon": [
+    "吉利蛋"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-06-06",
+   "nameZh": "拍手",
+   "nameJa": "ひらてうち",
+   "original": true,
+   "pokemon": [
+    "吉利蛋"
+   ],
+   "type": "無",
+   "cost": [
+    "空"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-06-07",
+   "nameZh": "生蛋",
+   "nameJa": "タマゴうみ",
+   "original": false,
+   "pokemon": [
+    "吉利蛋"
+   ],
+   "type": "無",
+   "cost": [
+    "空",
+    "空"
+   ],
+   "damage": null,
+   "effectHk": "自己回復 20 HP。",
+   "effectZh": "自己回復 20 HP。",
+   "effectJa": "このポケモンのHPを20回復する。",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "自己回復全部 HP。",
+     "textZh": "自己回復全部 HP。",
+     "textJa": "このポケモンのHPをすべて回復する。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-06-08",
+   "nameZh": "幸運拳",
+   "nameJa": "ラッキーパンチ",
+   "original": false,
+   "pokemon": [
+    "吉利蛋"
+   ],
+   "type": "無",
+   "cost": [
+    "空",
+    "空",
+    "空"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "自己下一回合，可以重新擲角色骰子 1 次。",
+     "textZh": "自己下一回合，可以重新擲角色骰子 1 次。",
+     "textJa": "次の自分の番、キャラコロを1回振りなおせる。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-06-09",
+   "nameZh": "猛撞",
+   "nameJa": "ぶちかます",
+   "original": false,
+   "pokemon": [
+    "吉利蛋"
+   ],
+   "type": "無",
+   "cost": [
+    "空",
+    "空",
+    "空",
+    "空"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 60 傷害。",
+     "textZh": "追加 60 傷害。",
+     "textJa": "60ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-06-10",
+   "nameZh": "噴射火焰",
+   "nameJa": "かえんほうしゃ",
+   "original": false,
+   "pokemon": [
+    "吉利蛋"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down"
+     ],
+     "textHk": "自己下一回合，能量骰子減少 1 個。",
+     "textZh": "自己下一回合，能量骰子減少 1 個。",
+     "textJa": "次の自分の番、自分のエネコロを1個少なくする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-03-01",
+   "nameZh": "抓",
+   "nameJa": "ツメでひっかく",
+   "original": false,
+   "pokemon": [
+    "勾魂眼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-03-02",
+   "nameZh": "欺詐",
+   "nameJa": "だましうち",
+   "original": false,
+   "pokemon": [
+    "勾魂眼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "back"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-03-03",
+   "nameZh": "挖掘",
+   "nameJa": "ほりかえす",
+   "original": true,
+   "pokemon": [
+    "勾魂眼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "選擇對手下一個招式擲出嘅 1 粒能量骰子，要求重新擲。（由自己選擇要重擲嘅能量骰子。）",
+     "textZh": "選擇對手下一個招式擲出的 1 顆能量骰子，要求重新擲。（由自己選擇要重擲的能量骰子。）",
+     "textJa": "次の相手のワザで振ったエネコロを1個選び、振りなおさせる。（振りなおすエネコロは自分が選ぶ。）"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-03-04",
+   "nameZh": "煽惑",
+   "nameJa": "そそのかす",
+   "original": true,
+   "pokemon": [
+    "勾魂眼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手使用嘅招式由自己選擇。",
+     "textZh": "對手下一回合，對手使用的招式由自己選擇。",
+     "textJa": "次の相手の番、相手が使うワザは自分が選ぶ。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-03-05",
+   "nameZh": "凍風",
+   "nameJa": "こごえるかぜ",
+   "original": false,
+   "pokemon": [
+    "勾魂眼"
+   ],
+   "type": "水",
+   "cost": [
+    "水"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-03-06",
+   "nameZh": "黑暗之爪",
+   "nameJa": "ダーククロー",
+   "original": false,
+   "pokemon": [
+    "勾魂眼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-03-07",
+   "nameZh": "絆倒",
+   "nameJa": "ころばす",
+   "original": true,
+   "pokemon": [
+    "勾魂眼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "對手下一回合，對手角色骰子方向變成【趴臥】。",
+     "textZh": "對手下一回合，對手角色骰子方向變成【趴下】。",
+     "textJa": "次の相手の番、相手のキャラコロの向きをうつぶせにする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-03-08",
+   "nameZh": "惡之波動",
+   "nameJa": "あくのはどう",
+   "original": false,
+   "pokemon": [
+    "勾魂眼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-03-09",
+   "nameZh": "寶石閃耀",
+   "nameJa": "ジュエルフラッシュ",
+   "original": true,
+   "pokemon": [
+    "勾魂眼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 50,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "選擇對手下一個招式擲出嘅 2 粒能量骰子，要求重新擲。（由自己選擇要重擲嘅能量骰子。）",
+     "textZh": "選擇對手下一個招式擲出的 2 顆能量骰子，要求重新擲。（由自己選擇要重擲的能量骰子。）",
+     "textJa": "次の相手のワザで振ったエネコロを2個選び、振りなおさせる。（振りなおすエネコロは自分が選ぶ。）"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-03-10",
+   "nameZh": "精神光線",
+   "nameJa": "サイケこうせん",
+   "original": false,
+   "pokemon": [
+    "勾魂眼"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "超"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-04-01",
+   "nameZh": "金屬爪",
+   "nameJa": "メタルクロー",
+   "original": false,
+   "pokemon": [
+    "波士可多拉"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-04-02",
+   "nameZh": "鋼之頭槌",
+   "nameJa": "はがねのずつき",
+   "original": false,
+   "pokemon": [
+    "波士可多拉"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "鋼"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-04-03",
+   "nameZh": "暴君之盾",
+   "nameJa": "タイラントシールド",
+   "original": false,
+   "pokemon": [
+    "波士可多拉"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "鋼",
+    "鋼"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "對手下一回合，自己受到嘅傷害係 40 或以下時，唔會受到嗰個傷害。",
+     "textZh": "對手下一回合，自己受到的傷害是 40 或以下時，不會受到那個傷害。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージが40以下なら、そのダメージを受けない。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-04-04",
+   "nameZh": "突擊",
+   "nameJa": "とつげき",
+   "original": false,
+   "pokemon": [
+    "波士可多拉"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "鋼",
+    "鋼",
+    "鋼"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back"
+     ],
+     "textHk": "自己都受 40 傷害。",
+     "textZh": "自己也受到 40 傷害。",
+     "textJa": "このポケモンにも40ダメージ。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-04-05",
+   "nameZh": "岩石封鎖",
+   "nameJa": "がんせきふうじ",
+   "original": false,
+   "pokemon": [
+    "波士可多拉"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "對手下一回合，對手能量骰子減少 1 個。",
+     "textZh": "對手下一回合，對手能量骰子減少 1 個。",
+     "textJa": "次の相手の番、相手の振るエネコロを1個少なくする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-04-06",
+   "nameZh": "撞擊",
+   "nameJa": "ぶつかる",
+   "original": false,
+   "pokemon": [
+    "波士可多拉"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-04-07",
+   "nameZh": "鋼鐵身軀",
+   "nameJa": "こうてつボディ",
+   "original": false,
+   "pokemon": [
+    "波士可多拉"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "鋼"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，自己受到嘅傷害係 30 或以下時，唔會受到嗰個傷害。",
+     "textZh": "對手下一回合，自己受到的傷害是 30 或以下時，不會受到那個傷害。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージが30以下なら、そのダメージを受けない。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-04-08",
+   "nameZh": "強力鋼鐵",
+   "nameJa": "パワフルスチール",
+   "original": false,
+   "pokemon": [
+    "波士可多拉"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "鋼",
+    "鋼"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "如果對手上一回合冇令自己受到招式傷害，追加 40 傷害。",
+     "textZh": "如果對手上一回合沒有令自己受到招式傷害，追加 40 傷害。",
+     "textJa": "前の相手の番、このポケモンがワザのダメージを受けていないなら、40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-04-09",
+   "nameZh": "鐵頭",
+   "nameJa": "アイアンヘッド",
+   "original": false,
+   "pokemon": [
+    "波士可多拉"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼",
+    "鋼",
+    "鋼"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-04-10",
+   "nameZh": "冰凍拳",
+   "nameJa": "れいとうパンチ",
+   "original": false,
+   "pokemon": [
+    "波士可多拉"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-05-01",
+   "nameZh": "撕裂",
+   "nameJa": "ひきさく",
+   "original": false,
+   "pokemon": [
+    "烈空坐"
+   ],
+   "type": "竜",
+   "cost": [
+    "炎"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-05-02",
+   "nameZh": "龍之波動",
+   "nameJa": "りゅうのはどう",
+   "original": false,
+   "pokemon": [
+    "烈空坐"
+   ],
+   "type": "竜",
+   "cost": [
+    "炎",
+    "炎"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back"
+     ],
+     "textHk": "自己下一回合，能量骰子減少 2 個。",
+     "textZh": "自己下一回合，能量骰子減少 2 個。",
+     "textJa": "次の自分の番、自分の振るエネコロを2個少なくする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-05-03",
+   "nameZh": "廣域破壞",
+   "nameJa": "ワイドブレイカー",
+   "original": true,
+   "pokemon": [
+    "烈空坐"
+   ],
+   "type": "竜",
+   "cost": [
+    "炎",
+    "炎",
+    "雷"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手能量骰子減少 1 個。",
+     "textZh": "對手下一回合，對手能量骰子減少 1 個。",
+     "textJa": "次の相手の番、相手の振るエネコロを1個少なくする。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-05-04",
+   "nameZh": "逆鱗狂暴",
+   "nameJa": "げきりんランページ",
+   "original": true,
+   "pokemon": [
+    "烈空坐"
+   ],
+   "type": "竜",
+   "cost": [
+    "炎",
+    "炎",
+    "炎",
+    "雷",
+    "雷"
+   ],
+   "damage": 60,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 60 傷害。",
+     "textZh": "追加 60 傷害。",
+     "textJa": "60ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-05-05",
+   "nameZh": "龍之火焰",
+   "nameJa": "ドラゴンフレイム",
+   "original": true,
+   "pokemon": [
+    "烈空坐"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "無",
+    "無"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "front",
+      "back"
+     ],
+     "textHk": "自己都受 30 傷害。",
+     "textZh": "自己也受到 30 傷害。",
+     "textJa": "このポケモンにも30ダメージ。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-05-06",
+   "nameZh": "龍捲風",
+   "nameJa": "たつまき",
+   "original": false,
+   "pokemon": [
+    "烈空坐"
+   ],
+   "type": "竜",
+   "cost": [
+    "雷"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-05-07",
+   "nameZh": "龍爪",
+   "nameJa": "ドラゴンクロー",
+   "original": false,
+   "pokemon": [
+    "烈空坐"
+   ],
+   "type": "竜",
+   "cost": [
+    "炎",
+    "雷"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-05-08",
+   "nameZh": "龍尾",
+   "nameJa": "ドラゴンテール",
+   "original": false,
+   "pokemon": [
+    "烈空坐"
+   ],
+   "type": "竜",
+   "cost": [
+    "炎",
+    "雷",
+    "雷"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-05-09",
+   "nameZh": "龍之爆破",
+   "nameJa": "ドラゴンバースト",
+   "original": false,
+   "pokemon": [
+    "烈空坐"
+   ],
+   "type": "竜",
+   "cost": [
+    "炎",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "按擲出嘅雷能量數量 ×20 追加傷害。",
+     "textZh": "依擲出的雷能量數量 ×20 追加傷害。",
+     "textJa": "エネコロで出た エネルギーの数×20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-05-10",
+   "nameZh": "打雷",
+   "nameJa": "かみなり",
+   "original": false,
+   "pokemon": [
+    "烈空坐"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷",
+    "雷"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 60 傷害。",
+     "textZh": "追加 60 傷害。",
+     "textJa": "60ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・B 組"
+   ]
+  },
+  {
+   "id": "eb02-01-01",
+   "nameZh": "瀑布",
+   "nameJa": "たきのぼり",
+   "original": false,
+   "pokemon": [
+    "甲賀忍蛙"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-01-02",
+   "nameZh": "變身斬",
+   "nameJa": "へんげぎり",
+   "original": true,
+   "pokemon": [
+    "甲賀忍蛙"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "選擇自己 1 粒能量骰子，隨意重新配置改裝晶片。（使用自己擁有嘅改裝晶片。）",
+     "textZh": "選擇自己 1 顆能量骰子，隨意重新配置改裝晶片。（使用自己擁有的改裝晶片。）",
+     "textJa": "自分のエネコロを1個選び、カスタムチップを好きなだけつけ替える。（自分の持っているカスタムチップを使う。）"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-01-03",
+   "nameZh": "水手裏劍",
+   "nameJa": "みずしゅりけん",
+   "original": false,
+   "pokemon": [
+    "甲賀忍蛙"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": null,
+   "effectHk": "呢個招式合共擲 3 次角色骰子。",
+   "effectZh": "這個招式總共擲 3 次角色骰子。",
+   "effectJa": "このワザはキャラコロを合計3回振る。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "每次角色骰子成功，追加 20 傷害。",
+     "textZh": "每次角色骰子成功，追加 20 傷害。",
+     "textJa": "このワザでキャラコロが成功するたび、20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "eb02-01-04",
+   "nameZh": "暗影偷襲",
+   "nameJa": "かげうち",
+   "original": false,
+   "pokemon": [
+    "甲賀忍蛙"
+   ],
+   "type": "超",
+   "cost": [
+    "超",
+    "無",
+    "無"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "探險盒組 02・A 組"
+   ]
+  },
+  {
+   "id": "es01-01-01",
+   "nameZh": "抓",
+   "nameJa": "ひっかける",
+   "original": false,
+   "pokemon": [
+    "妙蛙種子"
+   ],
+   "type": "草",
+   "cost": [
+    "草"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es01-01-02",
+   "nameZh": "小吸取",
+   "nameJa": "プチドレイン",
+   "original": true,
+   "pokemon": [
+    "妙蛙種子"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "自己回復 20 HP。",
+     "textZh": "自己回復 20 HP。",
+     "textJa": "このポケモンのHPを20回復する。"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es01-01-03",
+   "nameZh": "種子炸彈",
+   "nameJa": "タネばくだん",
+   "original": false,
+   "pokemon": [
+    "妙蛙種子"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es01-01-04",
+   "nameZh": "進化機會！",
+   "nameJa": "進化チャンス！",
+   "original": true,
+   "pokemon": [
+    "妙蛙種子"
+   ],
+   "type": null,
+   "cost": [],
+   "damage": null,
+   "effectHk": "同時擲進化骰子同角色骰子，擲出〔進化〕就進化！再 HP +30！",
+   "effectZh": "同時擲進化骰子和角色骰子，擲出〔進化〕就進化！再 HP +30！",
+   "effectJa": "このワザは進化サイコロとキャラコロを同時に振り、〔進化〕が出たら進化！さらにHPを＋30！",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "自己再行多一個回合。（進化骰子失敗都照行。）",
+     "textZh": "自己再進行一個回合。（進化骰子失敗也照樣進行。）",
+     "textJa": "もう1回自分の番を行う。（進化サイコロが失敗でも行う。）"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es01-02-01",
+   "nameZh": "葉片衝撞",
+   "nameJa": "リーフタックル",
+   "original": true,
+   "pokemon": [
+    "妙蛙草"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es01-02-02",
+   "nameZh": "催眠粉",
+   "nameJa": "ねむりごな",
+   "original": false,
+   "pokemon": [
+    "妙蛙草"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手招式嘅角色骰子擲出【趴臥／橫躺（左）／橫躺（右）】嘅話，嗰個招式會失敗。",
+     "textZh": "對手下一回合，對手招式的角色骰子擲出【趴下／左側躺／右側躺】的話，該招式會失敗。",
+     "textJa": "次の相手の番、相手が使うワザのキャラコロで〔うつぶせ〕〔よこむき（左）〕〔よこむき（右）〕が出たなら、そのワザは失敗する。"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es01-02-03",
+   "nameZh": "超級吸取",
+   "nameJa": "メガドレイン",
+   "original": false,
+   "pokemon": [
+    "妙蛙草"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "自己回復 50 HP。",
+     "textZh": "自己回復 50 HP。",
+     "textJa": "このポケモンのHPを50回復する。"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es01-02-04",
+   "nameZh": "進化機會！",
+   "nameJa": "進化チャンス！",
+   "original": true,
+   "pokemon": [
+    "妙蛙草"
+   ],
+   "type": null,
+   "cost": [],
+   "damage": null,
+   "effectHk": "同時擲進化骰子同角色骰子，擲出〔進化〕就進化！再 HP +30！",
+   "effectZh": "同時擲進化骰子和角色骰子，擲出〔進化〕就進化！再 HP +30！",
+   "effectJa": "このワザは進化サイコロとキャラコロを同時に振り、〔進化〕が出たら進化！さらにHPを＋30！",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "自己再行多一個回合。（進化骰子失敗都照行。）",
+     "textZh": "自己再進行一個回合。（進化骰子失敗也照樣進行。）",
+     "textJa": "もう1回自分の番を行う。（進化サイコロが失敗でも行う。）"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es01-03-01",
+   "nameZh": "力量吸取",
+   "nameJa": "パワードレイン",
+   "original": true,
+   "pokemon": [
+    "妙蛙花"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手能量骰子減少 2 個。",
+     "textZh": "對手下一回合，對手能量骰子減少 2 個。",
+     "textJa": "次の相手の番、相手の振るエネコロを2個少なくする。"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es01-03-02",
+   "nameZh": "光合作用",
+   "nameJa": "こうごうせい",
+   "original": false,
+   "pokemon": [
+    "妙蛙花"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": null,
+   "effectHk": "自己回復 20 HP。",
+   "effectZh": "自己回復 20 HP。",
+   "effectJa": "このポケモンのHPを20回復する。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "back"
+     ],
+     "textHk": "再回復 40 HP。",
+     "textZh": "再回復 40 HP。",
+     "textJa": "さらに40回復する。"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es01-03-03",
+   "nameZh": "飛葉風暴",
+   "nameJa": "リーフストーム",
+   "original": false,
+   "pokemon": [
+    "妙蛙花"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草",
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 50,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 50 傷害。",
+     "textZh": "追加 50 傷害。",
+     "textJa": "50ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es01-03-04",
+   "nameZh": "綻放龍捲風",
+   "nameJa": "ブロッサムトルネード",
+   "original": true,
+   "pokemon": [
+    "妙蛙花"
+   ],
+   "type": "草",
+   "cost": [
+    "無",
+    "無",
+    "無",
+    "無",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "按擲出嘅草能量數量，每個自己回復 10 HP。",
+     "textZh": "依擲出的草能量數量，每個自己回復 10 HP。",
+     "textJa": "エネコロで出た〔くさ〕エネルギーの数1個につき、このポケモンのHPを10回復する。"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es01-03-05",
+   "nameZh": "毒鞭",
+   "nameJa": "ポイズンウィップ",
+   "original": true,
+   "pokemon": [
+    "妙蛙花"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "無",
+    "無",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "選對手一個招式，對手下一回合唔可以用嗰個招式。",
+     "textZh": "選擇對手一個招式，對手下一回合不能使用該招式。",
+     "textJa": "相手のワザを1つ選ぶ。次の相手の番、そのワザは使えない。"
+    }
+   ],
+   "groups": [
+    "進化套組 妙蛙花 01"
+   ]
+  },
+  {
+   "id": "es02-01-01",
+   "nameZh": "燃燒",
+   "nameJa": "もやす",
+   "original": true,
+   "pokemon": [
+    "小火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es02-01-02",
+   "nameZh": "火焰爪",
+   "nameJa": "ほのおのツメ",
+   "original": true,
+   "pokemon": [
+    "小火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es02-01-03",
+   "nameZh": "熱力衝撞",
+   "nameJa": "ヒートタックル",
+   "original": true,
+   "pokemon": [
+    "小火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back"
+     ],
+     "textHk": "自己都受 20 傷害。",
+     "textZh": "自己也受到 20 傷害。",
+     "textJa": "このポケモンにも20ダメージ。"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es02-01-04",
+   "nameZh": "進化機會！",
+   "nameJa": "進化チャンス！",
+   "original": true,
+   "pokemon": [
+    "小火龍"
+   ],
+   "type": null,
+   "cost": [],
+   "damage": null,
+   "effectHk": "同時擲進化骰子同角色骰子，擲出〔進化〕就進化！再 HP +30！",
+   "effectZh": "同時擲進化骰子和角色骰子，擲出〔進化〕就進化！再 HP +30！",
+   "effectJa": "このワザは進化サイコロとキャラコロを同時に振り、〔進化〕が出たら進化！さらにHPを＋30！",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "自己再行多一個回合。（進化骰子失敗都照行。）",
+     "textZh": "自己再進行一個回合。（進化骰子失敗也照樣進行。）",
+     "textJa": "もう1回自分の番を行う。（進化サイコロが失敗でも行う。）"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es02-02-01",
+   "nameZh": "吐火",
+   "nameJa": "ひをはく",
+   "original": true,
+   "pokemon": [
+    "火恐龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es02-02-02",
+   "nameZh": "灼熱煙幕",
+   "nameJa": "あついえんまく",
+   "original": true,
+   "pokemon": [
+    "火恐龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，對手招式嘅角色骰子擲出【倒立／趴臥】嘅話，嗰個招式會失敗。",
+     "textZh": "對手下一回合，對手招式的角色骰子擲出【倒立／趴下】的話，該招式會失敗。",
+     "textJa": "次の相手の番、相手が使うワザのキャラコロで〔さかだち〕〔うつぶせ〕が出たなら、そのワザは失敗する。"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es02-02-03",
+   "nameZh": "火焰尾",
+   "nameJa": "フレアテール",
+   "original": true,
+   "pokemon": [
+    "火恐龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 50,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back"
+     ],
+     "textHk": "呢個招式會失敗。",
+     "textZh": "這個招式會失敗。",
+     "textJa": "このワザは失敗する。"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es02-02-04",
+   "nameZh": "進化機會！",
+   "nameJa": "進化チャンス！",
+   "original": true,
+   "pokemon": [
+    "火恐龍"
+   ],
+   "type": null,
+   "cost": [],
+   "damage": null,
+   "effectHk": "同時擲進化骰子同角色骰子，擲出〔進化〕就進化！再 HP +30！",
+   "effectZh": "同時擲進化骰子和角色骰子，擲出〔進化〕就進化！再 HP +30！",
+   "effectJa": "このワザは進化サイコロとキャラコロを同時に振り、〔進化〕が出たら進化！さらにHPを＋30！",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "自己再行多一個回合。（進化骰子失敗都照行。）",
+     "textZh": "自己再進行一個回合。（進化骰子失敗也照樣進行。）",
+     "textJa": "もう1回自分の番を行う。（進化サイコロが失敗でも行う。）"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es02-03-01",
+   "nameZh": "火焰加速",
+   "nameJa": "フレイムアクセル",
+   "original": true,
+   "pokemon": [
+    "噴火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "自己下一回合，能量骰子增加 2 個。",
+     "textZh": "自己下一回合，能量骰子增加 2 個。",
+     "textJa": "次の自分の番、自分のエネコロを2個多くする。"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es02-03-02",
+   "nameZh": "火焰之翼",
+   "nameJa": "ほのおのつばさ",
+   "original": true,
+   "pokemon": [
+    "噴火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 40 傷害。",
+     "textZh": "追加 40 傷害。",
+     "textJa": "40ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down"
+     ],
+     "textHk": "自己都受 30 傷害。",
+     "textZh": "自己也受到 30 傷害。",
+     "textJa": "このポケモンにも30ダメージ。"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es02-03-03",
+   "nameZh": "烈焰風暴",
+   "nameJa": "フレアストーム",
+   "original": true,
+   "pokemon": [
+    "噴火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "無",
+    "無",
+    "無",
+    "無",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "按擲出嘅火能量數量 ×10 追加傷害。",
+     "textZh": "依擲出的火能量數量 ×10 追加傷害。",
+     "textJa": "エネコロで出た〔ほのお〕エネルギーの数×10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es02-03-04",
+   "nameZh": "爆炸烈焰",
+   "nameJa": "ブラストバーン",
+   "original": false,
+   "pokemon": [
+    "噴火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎",
+    "炎",
+    "炎",
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 100,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 100 傷害。",
+     "textZh": "追加 100 傷害。",
+     "textJa": "100ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es02-03-05",
+   "nameZh": "雷電拳",
+   "nameJa": "かみなりパンチ",
+   "original": false,
+   "pokemon": [
+    "噴火龍"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "無",
+    "無",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 噴火龍 02"
+   ]
+  },
+  {
+   "id": "es03-01-01",
+   "nameZh": "潑水",
+   "nameJa": "みずかけ",
+   "original": true,
+   "pokemon": [
+    "傑尼龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "back",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 10 傷害。",
+     "textZh": "追加 10 傷害。",
+     "textJa": "10ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "es03-01-02",
+   "nameZh": "甲殼衝撞",
+   "nameJa": "こうらタックル",
+   "original": true,
+   "pokemon": [
+    "傑尼龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "down",
+      "back"
+     ],
+     "textHk": "對手下一回合，自己受到嘅傷害 -10。",
+     "textZh": "對手下一回合，自己受到的傷害 -10。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージを-10する。"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "es03-01-03",
+   "nameZh": "旋轉攻擊",
+   "nameJa": "かいてんアタック",
+   "original": true,
+   "pokemon": [
+    "傑尼龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "back",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "es03-01-04",
+   "nameZh": "進化機會！",
+   "nameJa": "進化チャンス！",
+   "original": true,
+   "pokemon": [
+    "傑尼龜"
+   ],
+   "type": null,
+   "cost": [],
+   "damage": null,
+   "effectHk": "同時擲進化骰子同角色骰子，擲出〔進化〕就進化！再 HP +30！",
+   "effectZh": "同時擲進化骰子和角色骰子，擲出〔進化〕就進化！再 HP +30！",
+   "effectJa": "このワザは進化サイコロとキャラコロを同時に振り、〔進化〕が出たら進化！さらにHPを＋30！",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "自己再行多一個回合。（進化骰子失敗都照行。）",
+     "textZh": "自己再進行一個回合。（進化骰子失敗也照樣進行。）",
+     "textJa": "もう1回自分の番を行う。（進化サイコロが失敗でも行う。）"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "es03-02-01",
+   "nameZh": "水花飛濺",
+   "nameJa": "スプラッシュ",
+   "original": true,
+   "pokemon": [
+    "卡咪龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "left",
+      "right"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "es03-02-02",
+   "nameZh": "甲殼壓制",
+   "nameJa": "こうらプレス",
+   "original": true,
+   "pokemon": [
+    "卡咪龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "對手下一回合，自己受到嘅傷害 -30。",
+     "textZh": "對手下一回合，自己受到的傷害 -30。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージを-30する。"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "es03-02-03",
+   "nameZh": "水流尾",
+   "nameJa": "アクアテール",
+   "original": false,
+   "pokemon": [
+    "卡咪龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "back"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "es03-02-04",
+   "nameZh": "進化機會！",
+   "nameJa": "進化チャンス！",
+   "original": true,
+   "pokemon": [
+    "卡咪龜"
+   ],
+   "type": null,
+   "cost": [],
+   "damage": null,
+   "effectHk": "同時擲進化骰子同角色骰子，擲出〔進化〕就進化！再 HP +30！",
+   "effectZh": "同時擲進化骰子和角色骰子，擲出〔進化〕就進化！再 HP +30！",
+   "effectJa": "このワザは進化サイコロとキャラコロを同時に振り、〔進化〕が出たら進化！さらにHPを＋30！",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "自己再行多一個回合。（進化骰子失敗都照行。）",
+     "textZh": "自己再進行一個回合。（進化骰子失敗也照樣進行。）",
+     "textJa": "もう1回自分の番を行う。（進化サイコロが失敗でも行う。）"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "es03-03-01",
+   "nameZh": "甲殼打擊",
+   "nameJa": "こうらストライク",
+   "original": true,
+   "pokemon": [
+    "水箭龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "back",
+      "left",
+      "right"
+     ],
+     "textHk": "對手下一回合，自己受到嘅傷害 -30。",
+     "textZh": "對手下一回合，自己受到的傷害 -30。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージを-30する。"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "es03-03-02",
+   "nameZh": "雙重發射",
+   "nameJa": "ダブルランチャー",
+   "original": true,
+   "pokemon": [
+    "水箭龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": null,
+   "effectHk": "呢個招式合共擲 2 次角色骰子。",
+   "effectZh": "這個招式總共擲 2 次角色骰子。",
+   "effectJa": "このワザはキャラコロを合計2回振る。",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "每次角色骰子成功，追加 50 傷害。",
+     "textZh": "每次角色骰子成功，追加 50 傷害。",
+     "textJa": "このワザでキャラコロが成功するたび、50ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "es03-03-03",
+   "nameZh": "水流怒濤",
+   "nameJa": "ハイドロアンガー",
+   "original": true,
+   "pokemon": [
+    "水箭龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水",
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "自己剩餘 HP 50 或以下時，追加 80 傷害。",
+     "textZh": "自己剩餘 HP 50 以下時，追加 80 傷害。",
+     "textJa": "このポケモンの残りHPが50以下なら、80ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "es03-03-04",
+   "nameZh": "激流護盾",
+   "nameJa": "げきりゅうシェルター",
+   "original": true,
+   "pokemon": [
+    "水箭龜"
+   ],
+   "type": "水",
+   "cost": [
+    "無",
+    "無",
+    "無",
+    "無",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 40,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front",
+      "back"
+     ],
+     "textHk": "對手下一回合，按呢個招式擲出嘅水能量數量，每個令自己受到嘅傷害 -10。",
+     "textZh": "對手下一回合，依這個招式擲出的水能量數量，每個令自己受到的傷害 -10。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージを、このワザのエネコロで出た〔みず〕エネルギーの数1個につき、-10する。"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "es03-03-05",
+   "nameZh": "真氣彈",
+   "nameJa": "きあいだま",
+   "original": false,
+   "pokemon": [
+    "水箭龜"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "無",
+    "無",
+    "無",
+    "無",
+    "無"
+   ],
+   "damage": 80,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up",
+      "front"
+     ],
+     "textHk": "追加 20 傷害。",
+     "textZh": "追加 20 傷害。",
+     "textJa": "20ダメージ追加。"
+    },
+    {
+     "faces": [
+      "down",
+      "back",
+      "left",
+      "right"
+     ],
+     "textHk": "呢個招式會失敗。",
+     "textZh": "這個招式會失敗。",
+     "textJa": "このワザは失敗する。"
+    }
+   ],
+   "groups": [
+    "進化套組 水箭龜 03"
+   ]
+  },
+  {
+   "id": "promo-pika-01",
+   "nameZh": "暴擊伏特",
+   "nameJa": "クリティカルボルト",
+   "original": true,
+   "pokemon": [
+    "皮卡丘"
+   ],
+   "type": "雷",
+   "cost": [
+    "雷",
+    "雷",
+    "雷",
+    "雷"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 60 傷害。",
+     "textZh": "追加 60 傷害。",
+     "textJa": "60ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "體驗會招式卡包 Vol.1-1（皮卡丘）"
+   ]
+  },
+  {
+   "id": "promo-bulba-01",
+   "nameZh": "芳香風暴",
+   "nameJa": "アロマストーム",
+   "original": true,
+   "pokemon": [
+    "妙蛙種子"
+   ],
+   "type": "草",
+   "cost": [
+    "草",
+    "草",
+    "草",
+    "草"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "自己回復 50 HP。",
+     "textZh": "自己回復 50 HP。",
+     "textJa": "このポケモンのHPを50回復する。"
+    }
+   ],
+   "groups": [
+    "宣傳招式卡包 2026 Vol.1-01（妙蛙種子）"
+   ]
+  },
+  {
+   "id": "promo-char-01",
+   "nameZh": "火焰增幅",
+   "nameJa": "フレイムアップ",
+   "original": true,
+   "pokemon": [
+    "小火龍"
+   ],
+   "type": "炎",
+   "cost": [
+    "炎",
+    "炎",
+    "炎"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "自己下一回合，能量骰子增加 2 個。",
+     "textZh": "自己下一回合，能量骰子增加 2 個。",
+     "textJa": "次の自分の番、自分のエネコロを2個多くする。"
+    },
+    {
+     "faces": [
+      "down"
+     ],
+     "textHk": "自己下一回合，擲嘅能量骰子減少 2 個。",
+     "textZh": "自己下一回合，可擲的能量骰子減少 2 個。",
+     "textJa": "次の自分の番、自分の振るエネコロを2個少なくする。"
+    }
+   ],
+   "groups": [
+    "宣傳招式卡包 2026 Vol.1-02（小火龍）"
+   ]
+  },
+  {
+   "id": "promo-squirt-01",
+   "nameZh": "堅硬龜殼",
+   "nameJa": "カチカチこうら",
+   "original": true,
+   "pokemon": [
+    "傑尼龜"
+   ],
+   "type": "水",
+   "cost": [
+    "水",
+    "水",
+    "水"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "back"
+     ],
+     "textHk": "對手下一回合，自己受到嘅傷害 -50。",
+     "textZh": "對手下一回合，自己受到的傷害 -50。",
+     "textJa": "次の相手の番、このポケモンが受けるダメージを-50する。"
+    }
+   ],
+   "groups": [
+    "宣傳招式卡包 2026 Vol.1-03（傑尼龜）"
+   ]
+  },
+  {
+   "id": "promo-eevee-01",
+   "nameZh": "躺下",
+   "nameJa": "ねころぶ",
+   "original": false,
+   "pokemon": [
+    "伊布"
+   ],
+   "type": "無",
+   "cost": [
+    "空",
+    "空"
+   ],
+   "damage": null,
+   "effectHk": "自己回復 10 HP。",
+   "effectZh": "自己回復 10 HP。",
+   "effectJa": "このポケモンのHPを10回復する。",
+   "koro": [
+    {
+     "faces": [
+      "front",
+      "back"
+     ],
+     "textHk": "再回復 20 HP。",
+     "textZh": "再回復 20 HP。",
+     "textJa": "さらに20回復する。"
+    }
+   ],
+   "groups": [
+    "體驗會招式卡包 Vol.1-2（伊布）"
+   ]
+  },
+  {
+   "id": "promo-gengar-01",
+   "nameZh": "暗夜封鎖",
+   "nameJa": "ナイトロック",
+   "original": true,
+   "pokemon": [
+    "耿鬼"
+   ],
+   "type": "悪",
+   "cost": [
+    "悪",
+    "悪",
+    "悪",
+    "悪"
+   ],
+   "damage": 30,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "對手下一回合，對手能量骰子減少 2 個。",
+     "textZh": "對手下一回合，對手能量骰子減少 2 個。",
+     "textJa": "次の相手の番、相手の振るエネコロを2個少なくする。"
+    }
+   ],
+   "groups": [
+    "宣傳招式卡包 2026 Vol.2-01（耿鬼）"
+   ]
+  },
+  {
+   "id": "promo-metagross-01",
+   "nameZh": "鋼鐵之爪",
+   "nameJa": "こうてつのツメ",
+   "original": true,
+   "pokemon": [
+    "巨金怪"
+   ],
+   "type": "鋼",
+   "cost": [
+    "鋼"
+   ],
+   "damage": 10,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 30 傷害。",
+     "textZh": "追加 30 傷害。",
+     "textJa": "30ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "宣傳招式卡包 2026 Vol.2-02（巨金怪）"
+   ]
+  },
+  {
+   "id": "promo-lucario-01",
+   "nameZh": "真空波",
+   "nameJa": "しんくうは",
+   "original": false,
+   "pokemon": [
+    "路卡利歐"
+   ],
+   "type": "闘",
+   "cost": [
+    "闘",
+    "闘",
+    "闘"
+   ],
+   "damage": 20,
+   "effectHk": "",
+   "effectZh": "",
+   "effectJa": "",
+   "koro": [
+    {
+     "faces": [
+      "up"
+     ],
+     "textHk": "追加 50 傷害。",
+     "textZh": "追加 50 傷害。",
+     "textJa": "50ダメージ追加。"
+    }
+   ],
+   "groups": [
+    "宣傳招式卡包 2026 Vol.2-03（路卡利歐）"
+   ]
+  }
+ ]
+}

@@ -3,3 +3,7 @@ dist
 .DS_Store
 coverage
 *.local
+tsconfig.tsbuildinfo
+e2e/shots
+
+.research/
